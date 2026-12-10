@@ -6,7 +6,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>メールを作る | SUN メール配信</title>
-    <link rel="stylesheet" href="/sun/mail-delivery/assets/mail_delivery.css">    <script type="module" src="/sun/mail-delivery/assets/preview-csv-v2.js"></script>
+    <link rel="stylesheet" href="/sun/mail-delivery/assets/editor-v3/mail_delivery.css">    <script type="module" src="/sun/mail-delivery/assets/editor-v3/preview.js"></script>
 </head>
 <body data-screen="Compose" data-preview-root="/sun/mail-delivery">
     <div class="md-shell">
@@ -92,8 +92,8 @@
 </div>
 </section>
 
-<div class="g" style="display: grid; grid-template-columns: 168px minmax(0, 1fr) 280px; gap: 16px; align-items: start">
-<section class="c" style="display: flex; flex-direction: column; gap: 6px; padding: 14px 12px">
+<div class="md-composer-grid">
+<section class="c md-canvas-palette">
 <h2 style="margin: 0 0 4px; padding: 0 4px; font-size: 13px">部品を足す</h2>
 <button type="button" data-action="block:heading" class="bq" style="justify-content: flex-start; min-height: 40px"><svg aria-hidden="true" width="18" height="18"
     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
@@ -127,13 +127,24 @@ PDF</button>
 </div>
 </section>
 
-<section style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
-<span class="m" style="font-size: 13px; font-weight: 700">受け手に届く見た目</span>
-<div style="display: flex; gap: 6px"><button type="button" data-action="device:desktop" class="bq" style="border-color: #171A1F; background: #171A1F; color: #fff">パソコン</button><button type="button" data-action="device:phone" class="bq">スマホ</button></div>
+<section class="md-canvas">
+<div class="md-canvas-toolbar">
+<h2>メール本文</h2>
+<div class="md-canvas-tools" role="group" aria-label="本文の編集履歴">
+<button type="button" data-action="undo-draft" class="bq" disabled>元に戻す</button>
+<button type="button" data-action="redo-draft" class="bq" disabled>やり直す</button>
 </div>
-<div class="c" style="padding: 26px 20px; background: #EEF0F3">
-<div style="max-width: 560px; margin: 0 auto; background: #fff; border: 1px solid #D6DEE8; display: flex; flex-direction: column">
+</div>
+<div class="md-canvas-toolbar md-canvas-view">
+<button type="button" data-action="preview-recipient" class="bq" aria-pressed="false">受け手表示</button>
+<div class="md-canvas-tools" role="group" aria-label="表示幅">
+<button type="button" data-action="device:desktop" class="bq md-selected" aria-pressed="true">パソコン</button>
+<button type="button" data-action="device:phone" class="bq" aria-pressed="false">スマホ</button>
+</div>
+</div>
+<p class="m md-canvas-help">部品はドラッグで配置できます。「ここに追加」や部品の「上へ」「下へ」でも操作できます。</p>
+<div class="c md-canvas-sheet">
+<div id="rich-mail-canvas">
 <div style="padding: 20px 28px; border-bottom: 3px solid #1B4E7A; font-size: 17px; font-weight: 700; color: #1B4E7A">株式会社サンプル工業</div>
 <div style="padding: 24px 28px 6px; font-size: 14px; line-height: 1.9"><span style="padding: 2px 6px; border-radius: 4px; background: #FFF4EA; color: #8F4107; font-weight: 700">会社名</span> <span style="padding: 2px 6px; border-radius: 4px; background: #FFF4EA; color: #8F4107; font-weight: 700">姓</span> 様</div>
 <h2 style="margin: 0; padding: 10px 28px 4px; font-size: 20px; line-height: 1.5">年末年始の営業日と、2027年版カタログのご案内</h2>
@@ -166,7 +177,8 @@ PDF</button>
 <div style="display: flex; align-items: center; gap: 8px"><span style="display: flex; color: #B4530A"><svg aria-hidden="true" width="20" height="20"
     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
     stroke-linejoin="round" style="flex:none"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>
-</span><h2 style="margin: 0; font-size: 15px">選んでいる部品：PDF</h2></div>
+</span><h2 style="margin: 0; font-size: 15px">PDFの設定</h2></div>
+<p class="m md-canvas-empty-pdfs" hidden>PDFを追加すると、送り方を設定できます。</p>
 <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 6px; background: #F6F7F9">
 <strong style="font-size: 13.5px; word-break: break-all">catalog_2027.pdf</strong>
 <span class="m" style="font-size: 12.5px">8.4MB・24ページ</span>
