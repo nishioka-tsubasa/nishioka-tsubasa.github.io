@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "assetId": "food_kiwi_01",
+  "sourceType": "photogrammetry-scan",
+  "title": "Food Kiwi 01",
+  "creator": "Oliver Harries / Poly Haven",
+  "sourceUrl": "https://polyhaven.com/a/food_kiwi_01",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "retrievedAt": "2026-12-08",
+  "sourceResolution": "Poly Haven 1K glTF distribution",
+  "localProcessing": [
+    "Imported the published, retopologized scan-derived glTF",
+    "Preserved the scan mesh and PBR textures without reshaping",
+    "Renamed its material to part:fruit",
+    "Added a synthetic display plinth as the separate part:stand test part",
+    "Exported a single GLB for browser validation",
+    "Rendered reference views from the CC0 model for this demo."
+  ],
+  "referenceImages": [
+    "reference/front.png",
+    "reference/side.png",
+    "reference/top.png"
+  ],
+  "rightsConfirmed": true,
+  "realObjectCompared": false,
+  "notes": "公開デモの比較画像はCC0モデルから作成。実物との比較には使用していません。"
+}

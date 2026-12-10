@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "materials": [
+    {
+      "id": "kiwi-scan-surface",
+      "label": "キウイのスキャン表面",
+      "type": "organic",
+      "textureSource": "../../packages/scan-kiwi/model.glb",
+      "provenance": "../../packages/scan-kiwi/provenance.json",
+      "referenceImage": "../../packages/scan-kiwi/reference/front.png",
+      "verifiedAgainstPhysicalSample": false,
+      "notice": "質感は Poly Haven の写真測量由来データに基づく参考表示です。"
+    },
+    {
+      "id": "display-stand",
+      "label": "表示台の参考素材",
+      "type": "synthetic",
+      "referenceImage": "../../packages/scan-kiwi/reference/front.png",
+      "verifiedAgainstPhysicalSample": false,
+      "notice": "質感は参考表示です。"
+    }
+  ]
+}

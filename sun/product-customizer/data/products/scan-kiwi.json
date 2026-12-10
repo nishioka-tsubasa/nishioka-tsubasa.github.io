@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "scan-kiwi",
+  "dataVersion": 1,
+  "name": "スキャン標本・キウイ",
+  "category": "3D表示の見本商品",
+  "description": "実物の写真測量由来モデルを使い、部位、素材、数量、制約、見積もりの一連の動きを確かめる見本です。",
+  "package": "../../packages/scan-kiwi/package.json",
+  "basePrice": 2200,
+  "currency": "JPY",
+  "priceTaxIncluded": true,
+  "estimate": { "ratePercent": 10, "rounding": "floor", "validDays": 30, "addressee": "ご依頼者 様", "issuer": "SUN 試作", "conditions": "動作確認用の架空商品です。" },
+  "priceNote": "価格は仕組みの検証用に設けた架空の税込価格です。",
+  "deliveryEstimate": "検証用のため納期はありません",
+  "changePolicy": "送信は行われず、画面操作の確認だけ行います。",
+  "returnPolicy": "検証用のため対象外です。",
+  "theme": { "accent": "#4f6b45", "background": "#f5f7f3", "fontMode": "sans" },
+  "defaultView": "front",
+  "exits": ["form"],
+  "presets": [
+    { "id": "natural", "label": "自然色で始める", "description": "スキャン元の色と黒の表示台", "values": { "fruitFinish": "original", "standFinish": "charcoal", "giftBand": "none", "heightMm": 100, "quantity": 1 } }
+  ],
+  "optionGroups": [
+    {
+      "id": "fruitFinish",
+      "label": "果実の表示色",
+      "type": "single",
+      "partId": "fruit",
+      "visualReflected": true,
+      "default": "original",
+      "options": [
+        { "id": "original", "label": "スキャン元の色", "code": "SCAN-BASE", "priceDelta": 0, "color": "#ffffff", "materialId": "kiwi-scan-surface" },
+        { "id": "cool", "label": "青の参考表示", "code": "TEST-COOL", "priceDelta": 0, "color": "#427ba9", "useOriginalMap": false, "note": "実物の色見本と照合していません。" }
+      ]
+    },
+    {
+      "id": "standFinish",
+      "label": "表示台",
+      "type": "single",
+      "partId": "stand",
+      "visualReflected": true,
+      "default": "charcoal",
+      "options": [
+        { "id": "charcoal", "label": "炭黒", "code": "STAND-C", "priceDelta": 0, "color": "#292a27", "materialId": "display-stand" },
+        { "id": "wood", "label": "木色（参考）", "code": "STAND-W", "priceDelta": 330, "color": "#9a7146", "materialId": "display-stand" }
+      ]
+    },
+    {
+      "id": "giftBand",
+      "label": "帯紙",
+      "type": "single",
+      "visualReflected": false,
+      "default": "none",
+      "options": [
+        { "id": "none", "label": "付けない", "code": "BAND-N", "priceDelta": 0 },
+        { "id": "paper", "label": "検証用の帯紙", "code": "BAND-P", "priceDelta": 110, "requires": { "groupId": "quantity", "min": 6 }, "disabledReason": "6点以上で選べます。", "resolution": "数量を6点以上にしてください。" }
+      ]
+    },
+    {
+      "id": "heightMm",
+      "label": "表示の高さ",
+      "type": "number",
+      "unit": "mm",
+      "min": 80,
+      "max": 120,
+      "step": 5,
+      "default": 100,
+      "visualReflected": false,
+      "outOfRangeMessage": "80〜120mmの範囲外は個別にご相談ください。",
+      "priceRule": { "threshold": 100, "aboveDelta": 330 }
+    },
+    {
+      "id": "quantity",
+      "label": "数量",
+      "type": "quantity",
+      "min": 1,
+      "max": 24,
+      "step": 1,
+      "default": 1,
+      "visualReflected": false,
+      "tiers": [
+        { "min": 1, "max": 5, "unitPrice": 2200 },
+        { "min": 6, "max": 11, "unitPrice": 2000 },
+        { "min": 12, "max": 24, "unitPrice": 1800 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MmD65Rhman2/UrpOl6gI9YSg940FiD1VgLJ1NeWp+Ec='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f6f4f1">
+  <meta name="description" content="商品データと表示パッケージを読み込む、SUNの商品カスタマイズ・概算見積もりの公開デモ">
+  <title>SUN 商品カスタマイズ・概算見積もり</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./mock.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">商品設定へ移動</a>
+  <header class="app-header">
+    <a class="brand" href="./" aria-label="商品カスタマイズ試作の先頭へ"><b>SUN</b><span>商品カスタマイズ試作</span></a>
+    <button type="button" class="plain-button" id="open-saved">保存した仕様</button>
+    <nav class="prototype-nav" aria-label="試作用の切り替え">
+      <span>試作用</span>
+      <button type="button" class="nav-button is-current" data-view-button="customizer" aria-current="page">利用者画面</button>
+      <button type="button" class="nav-button" data-view-button="admin">見積もり管理</button>
+      <button type="button" class="nav-button" data-view-button="review">商品パッケージ確認</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="customizer-view" class="screen" aria-labelledby="product-name">
+      <div class="customizer-layout">
+        <section class="preview-column" aria-label="完成イメージ">
+          <div class="preview-header">
+            <label>見本商品<select id="product-select" aria-label="見本商品"></select></label>
+            <span id="display-mode-badge" class="mode-badge"></span>
+          </div>
+          <div class="viewer" id="viewer">
+            <canvas id="model-canvas" aria-label="商品を回転して確認できる3D表示"></canvas>
+            <div id="photo-viewer" class="photo-viewer" hidden></div>
+            <div id="viewer-loading" class="viewer-message" role="status"><span class="spinner" aria-hidden="true"></span><span>商品を読み込んでいます</span></div>
+            <div id="viewer-error" class="viewer-message viewer-message--error" hidden></div>
+            <div class="viewer-status" id="viewer-status" aria-live="polite"></div>
+          </div>
+          <div class="viewer-actions" aria-label="完成イメージの操作">
+            <button type="button" id="undo-button">1つ戻す</button>
+            <button type="button" id="reset-button">最初に戻す</button>
+            <button type="button" id="save-button">仕様を保存</button>
+            <div id="camera-buttons" class="camera-buttons" aria-label="向きの切り替え"></div>
+            <button type="button" id="pair-button" aria-pressed="false" hidden>一組で見る</button>
+          </div>
+          <p class="viewer-help" id="viewer-help"></p>
+        </section>
+
+        <section class="config-column">
+          <header class="product-header">
+            <p id="product-category"></p>
+            <h1 id="product-name">商品を読み込んでいます</h1>
+            <p id="product-description"></p>
+            <div class="product-price"><span>税込の基本価格</span><strong id="base-price">—</strong></div>
+          </header>
+          <form id="options-form" class="options-form" novalidate></form>
+          <div class="config-spacer" aria-hidden="true"></div>
+        </section>
+      </div>
+      <aside class="estimate-bar" aria-label="概算と見積もり依頼">
+        <div><span>概算（税込）</span><strong id="total-price">—</strong><small id="estimate-condition"></small></div>
+        <button type="button" class="breakdown-button" id="toggle-breakdown" aria-expanded="false">内訳を見る</button>
+        <button type="button" class="primary-button" id="start-quote">見積もりを依頼する</button>
+        <div id="price-breakdown" class="price-breakdown" hidden></div>
+      </aside>
+    </section>
+
+    <section id="admin-view" class="screen admin-screen" hidden aria-labelledby="admin-title">
+      <header class="page-heading"><div><p>公開デモ</p><h1 id="admin-title">見積もり依頼</h1></div></header>
+      <div class="admin-layout">
+        <section class="admin-list" aria-labelledby="request-list-title">
+          <h2 id="request-list-title">依頼一覧</h2>
+          <div class="filter-row"><input id="request-search" type="search" placeholder="番号・商品名で検索" aria-label="依頼を検索"><select id="request-filter" aria-label="状態で絞り込む"><option value="">すべての状態</option><option>未対応</option><option>確認中</option><option>見積もり作成中</option><option>回答済み</option></select></div>
+          <div id="request-list"></div>
+        </section>
+        <section class="admin-detail" id="request-detail" aria-labelledby="request-detail-title"></section>
+      </div>
+    </section>
+
+    <section id="review-view" class="screen review-screen" hidden aria-labelledby="review-title">
+      <header class="page-heading"><div><p>公開前の確認</p><h1 id="review-title">商品パッケージ確認</h1></div><label>商品<select id="review-product-select"></select></label></header>
+      <div id="review-content"></div>
+    </section>
+  </main>
+
+  <dialog id="quote-dialog" class="flow-dialog">
+    <button type="button" class="dialog-close" data-close-dialog="quote-dialog" aria-label="閉じる">×</button>
+    <ol class="flow-steps" aria-label="見積もり依頼の手順"><li data-flow-step="1">1 内容確認</li><li data-flow-step="2">2 連絡先</li><li data-flow-step="3">3 受付</li></ol>
+    <form id="quote-form" novalidate>
+      <section data-quote-panel="1"><h2>依頼する内容を確認</h2><div class="quote-review"><div id="quote-image"></div><div id="quote-summary"></div></div><div id="quote-policies" class="policy-list"></div><div id="quote-exits" class="dialog-actions"></div></section>
+      <section data-quote-panel="2" hidden><h2>回答先を入力</h2><p>入力の動作を確認できます。架空の名前と連絡先を入力してください。入力した連絡先の保存・送信は行いません。</p><div class="contact-fields"><label>お名前 <span>必須</span><input name="name" autocomplete="off" required></label><fieldset><legend>連絡先 <span>メールか電話のどちらか必須</span></legend><label>メールアドレス<input name="email" type="email" autocomplete="off"></label><label>電話番号<input name="tel" type="tel" autocomplete="off"></label></fieldset></div><div id="contact-error" class="form-error" role="alert"></div><div class="dialog-actions"><button type="button" data-next-quote="1">戻る</button><button type="submit" class="primary-button">この内容で受付を確認</button></div></section>
+      <section data-quote-panel="3" hidden><p id="receipt-status"></p><h2 id="receipt-number"></h2><div id="receipt-summary"></div><div class="dialog-actions"><button type="button" class="primary-button" data-close-dialog="quote-dialog">画面に戻る</button></div></section>
+    </form>
+  </dialog>
+
+  <dialog id="saved-dialog" class="saved-dialog">
+    <button type="button" class="dialog-close" data-close-dialog="saved-dialog" aria-label="閉じる">×</button>
+    <h2>保存した仕様</h2><p>この端末に保存した番号から、選択内容を呼び出せます。</p><form id="load-number-form"><label>仕様番号<input name="number" placeholder="PC-123456" required></label><button type="submit">番号で呼び出す</button></form><div id="saved-list"></div>
+  </dialog>
+
+  <dialog id="material-zoom" class="material-zoom" aria-label="素材見本の拡大"><button type="button" aria-label="閉じる">×</button><div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="announcer" aria-live="polite"></div>
+  <script type="module" src="./mock.js"></script>
+</body>
+</html>

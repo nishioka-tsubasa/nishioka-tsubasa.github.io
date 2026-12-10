@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "scan-kiwi-v1",
+  "productId": "scan-kiwi",
+  "displayModes": [
+    {
+      "mode": "M",
+      "priority": 1,
+      "asset": "model.glb",
+      "fallback": "reference/front.png"
+    },
+    {
+      "mode": "P",
+      "priority": 2,
+      "asset": "reference/front.png"
+    }
+  ],
+  "units": "m",
+  "dimensionsMm": {
+    "width": 94,
+    "depth": 94,
+    "height": 102
+  },
+  "pair": false,
+  "parts": [
+    {
+      "id": "fruit",
+      "label": "スキャンした果実",
+      "material": "part:fruit",
+      "optionGroup": "fruitFinish"
+    },
+    {
+      "id": "stand",
+      "label": "表示台",
+      "material": "part:stand",
+      "optionGroup": "standFinish"
+    }
+  ],
+  "variants": [],
+  "cameras": [
+    {
+      "id": "front",
+      "label": "正面",
+      "position": [
+        0,
+        0.06,
+        0.31
+      ],
+      "target": [
+        0,
+        0.04,
+        0
+      ],
+      "reference": "reference/front.png",
+      "comparison": {
+        "projection": "orthographic",
+        "position": [
+          -0.000267,
+          0.079954,
+          0.397485
+        ],
+        "target": [
+          -0.000267,
+          0.045092,
+          -0.000992
+        ],
+        "up": [
+          0,
+          0.996195,
+          -0.087156
+        ],
+        "verticalSize": 0.090271,
+        "pixels": [
+          396,
+          512
+        ]
+      }
+    },
+    {
+      "id": "side",
+      "label": "横",
+      "position": [
+        0.31,
+        0.06,
+        0
+      ],
+      "target": [
+        0,
+        0.04,
+        0
+      ],
+      "reference": "reference/side.png",
+      "comparison": {
+        "projection": "orthographic",
+        "position": [
+          0.399493,
+          0.058924,
+          -0.000989
+        ],
+        "target": [
+          -0.000264,
+          0.044964,
+          -0.000989
+        ],
+        "up": [
+          -0.034899,
+          0.999391,
+          0
+        ],
+        "verticalSize": 0.090308,
+        "pixels": [
+          390,
+          511
+        ]
+      }
+    },
+    {
+      "id": "top",
+      "label": "上",
+      "position": [
+        0.001,
+        0.34,
+        0.001
+      ],
+      "target": [
+        0,
+        0.035,
+        0
+      ],
+      "reference": "reference/top.png",
+      "comparison": {
+        "projection": "orthographic",
+        "position": [
+          -0.000267,
+          0.444807,
+          0.012892
+        ],
+        "target": [
+          -0.000267,
+          0.045053,
+          -0.001138
+        ],
+        "up": [
+          0,
+          0.035074,
+          -0.999385
+        ],
+        "verticalSize": 0.0690266,
+        "pixels": [
+          518,
+          512
+        ]
+      }
+    }
+  ],
+  "comparisonHiddenParts": [
+    "stand"
+  ],
+  "comparisonLighting": {
+    "exposure": 1,
+    "environmentIntensity": 1,
+    "keyColor": "#dceaff",
+    "keyIntensity": 0.18,
+    "keyOffset": -0.9,
+    "materialBalance": [
+      0.67,
+      0.86,
+      1.14
+    ]
+  },
+  "materialsUsed": [
+    "kiwi-scan-surface",
+    "display-stand"
+  ],
+  "review": {
+    "status": "approved-local",
+    "scope": "public-static-demo",
+    "reviewer": "Codex implementation check",
+    "reviewedAt": "2026-12-08T13:45:00+09:00",
+    "publishApproved": true,
+    "note": "公開デモ用。比較画像は同じモデルから作成した操作見本です。"
+  }
+}

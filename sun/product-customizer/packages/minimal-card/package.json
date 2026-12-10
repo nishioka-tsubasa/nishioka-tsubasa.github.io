@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "minimal-card-v1",
+  "productId": "minimal-card",
+  "displayModes": [
+    {
+      "mode": "P",
+      "priority": 1,
+      "asset": "photo/main.svg"
+    }
+  ],
+  "units": "mm",
+  "dimensionsMm": {
+    "width": 91,
+    "depth": 0.4,
+    "height": 55
+  },
+  "pair": false,
+  "parts": [
+    {
+      "id": "card",
+      "label": "カード",
+      "mask": "photo/card-mask.svg",
+      "maskMode": "luminance",
+      "optionGroup": "cardColor"
+    }
+  ],
+  "variants": [],
+  "cameras": [
+    {
+      "id": "front",
+      "label": "正面",
+      "reference": "photo/main.svg"
+    }
+  ],
+  "materialsUsed": [],
+  "review": {
+    "status": "approved-local",
+    "scope": "public-static-demo",
+    "reviewer": "Codex implementation check",
+    "reviewedAt": "2026-12-08T13:45:00+09:00",
+    "publishApproved": true,
+    "note": "架空の商品データで色替えと概算を確認する公開デモです。"
+  }
+}

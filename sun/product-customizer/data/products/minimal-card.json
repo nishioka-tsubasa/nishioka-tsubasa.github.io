@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "minimal-card",
+  "dataVersion": 1,
+  "name": "色見本カード",
+  "category": "カラーオーダーの見本商品",
+  "description": "商品固有の JavaScript を追加せずに読み込めることを確かめる、最小の架空商品です。",
+  "package": "../../packages/minimal-card/package.json",
+  "basePrice": 550,
+  "currency": "JPY",
+  "priceTaxIncluded": true,
+  "estimate": { "ratePercent": 10, "rounding": "floor", "validDays": 30, "addressee": "ご依頼者 様", "issuer": "SUN 試作", "conditions": "動作確認用の架空商品です。" },
+  "priceNote": "架空の税込価格です。",
+  "deliveryEstimate": "3営業日の想定",
+  "changePolicy": "試作のため実際の依頼は行いません。",
+  "returnPolicy": "試作のため対象外です。",
+  "theme": { "accent": "#465b78", "background": "#f4f6f9", "fontMode": "sans" },
+  "defaultView": "front",
+  "exits": ["form"],
+  "presets": [{ "id": "default", "label": "標準", "description": "青のカード", "values": { "cardColor": "blue", "quantity": 1 } }],
+  "optionGroups": [
+    {
+      "id": "cardColor", "label": "色", "type": "single", "partId": "card", "default": "blue", "visualReflected": true,
+      "options": [
+        { "id": "blue", "label": "青", "code": "C-B", "priceDelta": 0, "color": "#546f96" },
+        { "id": "red", "label": "赤", "code": "C-R", "priceDelta": 110, "color": "#9b4d49" }
+      ]
+    },
+    { "id": "quantity", "label": "数量", "type": "quantity", "min": 1, "max": 20, "step": 1, "default": 1, "visualReflected": false, "tiers": [{ "min": 1, "max": 20, "unitPrice": 550 }] }
+  ]
+}
