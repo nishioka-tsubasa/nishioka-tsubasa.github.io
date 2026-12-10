@@ -18,6 +18,39 @@
       "referenceImage": "../../packages/scan-kiwi/reference/front.png",
       "verifiedAgainstPhysicalSample": false,
       "notice": "質感は参考表示です。"
+    },
+    {
+      "id": "kikkabo-leather-reference",
+      "label": "吉靴房の革（色と質感の参考）",
+      "type": "leather",
+      "referenceImage": "../../packages/kikkabo-no94/photo/main-hd.webp",
+      "provenance": "../../packages/kikkabo-no94/provenance.json",
+      "verifiedAgainstPhysicalSample": false,
+      "notice": "画面の色は実物と異なる場合があります。"
+    },
+    {
+      "id": "kikkabo-k1",
+      "referenceImage": "../../packages/kikkabo-no94/materials/k1.webp"
+    },
+    {
+      "id": "kikkabo-k3",
+      "referenceImage": "../../packages/kikkabo-no94/materials/k3.webp"
+    },
+    {
+      "id": "kikkabo-k4",
+      "referenceImage": "../../packages/kikkabo-no94/materials/k4.webp"
+    },
+    {
+      "id": "kikkabo-k7",
+      "referenceImage": "../../packages/kikkabo-no94/materials/k7.webp"
+    },
+    {
+      "id": "kikkabo-k8",
+      "referenceImage": "../../packages/kikkabo-no94/materials/k8.webp"
+    },
+    {
+      "id": "kikkabo-k10",
+      "referenceImage": "../../packages/kikkabo-no94/materials/k10.webp"
     }
   ]
 }

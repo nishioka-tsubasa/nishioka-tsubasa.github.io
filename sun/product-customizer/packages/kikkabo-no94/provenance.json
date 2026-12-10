@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "official-product-photo",
+  "title": "たわやか 内羽根短靴",
+  "creator": "吉靴房",
+  "sourceUrl": "https://kikkabo.info/products/detail/94",
+  "imageUrl": "https://kikkabo.info/html/upload/save_image/0618005200_62aca320c90fd.JPG",
+  "materialSourceUrl": "https://kikkabo.info/page/material-list/",
+  "license": "all-rights-reserved-used-with-permission",
+  "retrievedAt": "2026-12-08",
+  "rightsConfirmed": true,
+  "allowedUse": "SUN product customizer demo on nishioka-tsubasa.github.io, including recoloring and cropped previews",
+  "localProcessing": [
+    "Converted a 1280 x 960 official gallery image to WebP",
+    "Traced body, heel, tongue and lace protection masks against the selected image; added soft mask transitions and an estimated reflection pass",
+    "The lacing close-up is cropped from the composited main photograph and shares all three leather selections",
+    "Converted the official 100 x 100 coded leather sample images to lossless WebP for local review"
+  ],
+  "notes": "吉靴房の商品写真と革見本写真は、今回の公開デモで利用。革色と質感は画面上の参考表示。",
+  "rightsConfirmation": {
+    "date": "2026-12-10",
+    "record": "The user confirmed that permission was obtained from Kikkabo or the photo rights holder for the product and leather sample photos and their recolored images in this public demo."
+  }
+}

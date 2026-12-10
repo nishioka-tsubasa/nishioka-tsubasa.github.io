@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "kikkabo-no94",
+  "dataVersion": 2,
+  "legacyAutomaticDefaults": { "1": { "size": "24.5", "upperLeather": "K-10", "heelLeather": "K-10", "tongueLeather": "K-10" } },
+  "name": "たわやか 内羽根短靴",
+  "category": "オーダー靴",
+  "description": "サイズと革を選び、実物写真で仕上がりの方向と概算を確かめます。",
+  "package": "../../packages/kikkabo-no94/package.json",
+  "basePrice": 61600,
+  "currency": "JPY",
+  "priceTaxIncluded": true,
+  "estimate": { "ratePercent": 10, "rounding": "floor", "validDays": 30, "addressee": "ご依頼者 様（氏名未取得）", "issuer": "工房名記入欄（試作）", "conditions": "採寸後にサイズと仕様を確定します。価格・納期は正式見積もりでご確認ください。" },
+  "priceNote": "公式商品ページの税込価格。革や採寸の差額は公式情報で確認できないため、すべて差額なしで表示します。",
+  "deliveryEstimate": "採寸と仕様の確定後に案内",
+  "changePolicy": "仕様の変更と取り消しは、見積もり回答時に工房へ確認が必要です。",
+  "returnPolicy": "オーダー品の返品条件は、依頼前に公式の案内を確認してください。",
+  "theme": { "accent": "#6f4036", "background": "#f6f4f1", "fontMode": "kikkabo" },
+  "defaultView": "front",
+  "defaultOpenGroup": "upperLeather",
+  "exits": ["line", "visit"],
+  "presets": [
+    { "id": "main-photo", "label": "商品写真から始める", "values": { "size": null, "upperLeather": null, "heelLeather": null, "tongueLeather": null, "measurement": "send", "quantity": 1 } }
+  ],
+  "optionGroups": [
+    {
+      "id": "size", "label": "サイズ", "type": "single", "default": null, "required": true, "control": "select", "help": "採寸後に確定します。依頼時は目安のサイズを選んでください。", "visualReflected": false,
+      "options": [
+        { "id": "21.5", "label": "21.5cm", "priceDelta": 0 }, { "id": "22.0", "label": "22.0cm", "priceDelta": 0 },
+        { "id": "22.5", "label": "22.5cm", "priceDelta": 0 }, { "id": "23.0", "label": "23.0cm", "priceDelta": 0 },
+        { "id": "23.5", "label": "23.5cm", "priceDelta": 0 }, { "id": "24.0", "label": "24.0cm", "priceDelta": 0 },
+        { "id": "24.5", "label": "24.5cm", "priceDelta": 0 }, { "id": "25.0", "label": "25.0cm", "priceDelta": 0 },
+        { "id": "25.5", "label": "25.5cm", "priceDelta": 0 }, { "id": "26.0", "label": "26.0cm", "priceDelta": 0 },
+        { "id": "26.5", "label": "26.5cm", "priceDelta": 0 }, { "id": "27.0", "label": "27.0cm", "priceDelta": 0 },
+        { "id": "27.5", "label": "27.5cm", "priceDelta": 0 }, { "id": "28.0", "label": "28.0cm", "priceDelta": 0 },
+        { "id": "28.5", "label": "28.5cm", "priceDelta": 0 }, { "id": "29.0", "label": "29.0cm", "priceDelta": 0 },
+        { "id": "29.5", "label": "29.5cm", "priceDelta": 0 }, { "id": "30.0", "label": "30.0cm", "priceDelta": 0 }
+      ]
+    },
+    {
+      "id": "upperLeather", "label": "本体革", "type": "single", "partId": "body", "default": null, "required": true, "emptyLabel": "写真のまま", "visualReflected": true,
+      "options": [
+        { "id": "K-1", "label": "薄茶", "code": "K-1", "priceDelta": 0, "color": "#b77759", "materialId": "kikkabo-k1", "photoTone": { "shadow": 0.57, "highlight": 0.44, "knee": 51, "glossGain": 1.01 } },
+        { "id": "K-3", "label": "赤茶", "code": "K-3", "priceDelta": 0, "color": "#93482e", "materialId": "kikkabo-k3" },
+        { "id": "K-4", "label": "焦茶", "code": "K-4", "priceDelta": 0, "color": "#4e3026", "materialId": "kikkabo-k4", "photoTone": { "glossGain": 1.27 } },
+        { "id": "K-7", "label": "黒", "code": "K-7", "priceDelta": 0, "color": "#24201e", "materialId": "kikkabo-k7", "photoTone": { "shadow": 0.29, "highlight": 0.42, "knee": 58, "glossGain": 1.43 } },
+        { "id": "K-8", "label": "赤", "code": "K-8", "priceDelta": 0, "color": "#a93632", "materialId": "kikkabo-k8" },
+        { "id": "K-10", "label": "茶墨", "code": "K-10", "priceDelta": 0, "color": "#584634", "materialId": "kikkabo-k10" }
+      ]
+    },
+    { "id": "heelLeather", "label": "カカト革", "type": "single", "partId": "heel", "default": null, "required": true, "emptyLabel": "写真のまま", "visualReflected": true, "copyOptionsFrom": "upperLeather" },
+    { "id": "tongueLeather", "label": "ベロ革", "type": "single", "partId": "tongue", "default": null, "required": true, "emptyLabel": "写真のまま", "visualReflected": true, "copyOptionsFrom": "upperLeather", "help": "選ぶと、設定した色のまま紐まわりを拡大します。" },
+    {
+      "id": "measurement", "label": "採寸", "type": "single", "default": "send", "visualReflected": false,
+      "options": [
+        { "id": "visit", "label": "来店して採寸を相談", "priceDelta": 0 },
+        { "id": "send", "label": "採寸データを送る", "priceDelta": 0 }
+      ]
+    },
+    { "id": "quantity", "label": "数量", "type": "quantity", "min": 1, "max": 10, "step": 1, "default": 1, "visualReflected": false, "tiers": [{ "min": 1, "max": 10, "unitPrice": 61600 }] }
+  ]
+}

@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "products": [
     "scan-kiwi.json",
-    "minimal-card.json"
+    "minimal-card.json",
+    "kikkabo-no94.json"
   ]
 }

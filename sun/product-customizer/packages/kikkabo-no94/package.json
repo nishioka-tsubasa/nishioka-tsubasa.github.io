@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "kikkabo-no94-public-v1",
+  "productId": "kikkabo-no94",
+  "displayModes": [
+    {
+      "mode": "P",
+      "priority": 1,
+      "asset": "photo/main-hd.webp"
+    }
+  ],
+  "units": "mm",
+  "dimensionsMm": null,
+  "pair": false,
+  "parts": [
+    {
+      "id": "body",
+      "label": "本体革",
+      "mask": "masks/body-hd.svg",
+      "exclude": "masks/laces-hd.svg",
+      "maskMode": "luminance",
+      "toneMidpoint": 158,
+      "gloss": {
+        "start": 143,
+        "gain": 1.08
+      },
+      "inset": 1,
+      "feather": 0.9,
+      "photoProtection": {
+        "chroma": [
+          5,
+          21
+        ],
+        "lightness": [
+          19,
+          47
+        ],
+        "seam": {
+          "bounds": [
+            0.605,
+            0.15,
+            0.688,
+            0.31
+          ],
+          "range": [
+            0.48,
+            0.63
+          ]
+        }
+      },
+      "optionGroup": "upperLeather"
+    },
+    {
+      "id": "heel",
+      "label": "カカト革",
+      "mask": "masks/heel-hd.svg",
+      "maskMode": "luminance",
+      "toneMidpoint": 103,
+      "gloss": {
+        "start": 123,
+        "gain": 0.66
+      },
+      "feather": 1.25,
+      "photoProtection": {
+        "chroma": [
+          22,
+          48
+        ],
+        "lightness": [
+          20,
+          43
+        ],
+        "seam": {
+          "bounds": [
+            0.605,
+            0.15,
+            0.688,
+            0.31
+          ],
+          "range": [
+            0.35,
+            0.56
+          ],
+          "redLeather": true
+        }
+      },
+      "optionGroup": "heelLeather"
+    },
+    {
+      "id": "tongue",
+      "label": "ベロ革",
+      "mask": "masks/tongue-hd.svg",
+      "exclude": "masks/laces-hd.svg",
+      "maskMode": "luminance",
+      "toneMidpoint": 82,
+      "gloss": {
+        "start": 98,
+        "gain": 0.68
+      },
+      "feather": 1.1,
+      "photoProtection": {
+        "chroma": [
+          17,
+          39
+        ],
+        "lightness": [
+          21,
+          51
+        ]
+      },
+      "optionGroup": "tongueLeather"
+    }
+  ],
+  "variants": [],
+  "cameras": [
+    {
+      "id": "front",
+      "label": "商品写真",
+      "reference": "photo/main-hd.webp"
+    },
+    {
+      "id": "tongue",
+      "label": "ベロ革拡大",
+      "reference": "photo/main-hd.webp",
+      "autoSelectPart": "tongue",
+      "caption": "紐まわりの拡大",
+      "crop": {
+        "x": 0.2484375,
+        "y": 0.2,
+        "width": 0.5828125,
+        "height": 0.5458333333
+      }
+    }
+  ],
+  "materialsUsed": [
+    "kikkabo-leather-reference"
+  ],
+  "review": {
+    "status": "approved-local",
+    "scope": "public-static-demo",
+    "reviewer": "Codex implementation check",
+    "reviewedAt": "2026-12-08T13:45:00+09:00",
+    "publishApproved": true,
+    "note": "吉靴房の商品写真・革見本写真を公開デモに使用する了承を確認済み。初期写真と革番号の対応は未確認。"
+  }
+}
