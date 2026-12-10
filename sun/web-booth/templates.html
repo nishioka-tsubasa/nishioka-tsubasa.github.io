@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web展示ブースのひな形比較</title>
+  <style>
+    body { margin: 0; background: #edf3ef; color: #203732; font: 16px/1.6 "Hiragino Kaku Gothic ProN", sans-serif; }
+    main { max-width: 1336px; margin: auto; padding: 24px; }
+    h1 { margin: 0 0 4px; font-size: 30px; }
+    p { margin: 0 0 16px; }
+    section { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+    figure { margin: 0; background: #fff; }
+    figcaption { padding: 8px 14px; border-left: 4px solid #176c5a; font-weight: 700; }
+    svg { display: block; width: 100%; background: #e5eeea; }
+    @media (max-width: 700px) { section { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body><main>
+  <h1>Web展示ブースのひな形</h1>
+  <p>朝凪搬送技研の展示内容を、用途ごとに並べた6案です。</p>
+  <section aria-label="ひな形6種の比較"></section>
+</main>
+<script src="data.js"></script>
+<script src="scene.js"></script>
+<script>
+  const names = {
+    product:"商品を中心に見せる", video:"動画と実演を中心に見せる", document:"資料を中心に見せる",
+    consult:"技術相談を中心に見せる", event:"実展示会と連動する", small:"小さく始める"
+  };
+  for (const [key, name] of Object.entries(names)) {
+    const figure = document.createElement("figure");
+    const caption = document.createElement("figcaption");
+    caption.textContent = name;
+    figure.append(caption, BOOTH_SCENE.scene(WEB_BOOTH_DATA.makeItems(key)));
+    document.querySelector("section").append(figure);
+  }
+</script></body></html>

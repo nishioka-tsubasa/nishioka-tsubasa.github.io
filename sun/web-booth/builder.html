@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Web展示ブース編集｜SUNモック</title><link rel="stylesheet" href="builder.css"></head>
+<body>
+  <header class="builder-header">
+    <div class="builder-brand"><span class="builder-brand__mark">SUN</span><span>Web展示ブース編集</span></div>
+    <div class="builder-title"><input id="boothName" value="小さな生産ラインの搬送・検査技術ブース" aria-label="ブース名"><small><span class="save-state" data-save-state>保存済み</span></small></div>
+    <div class="header-actions"><button class="button button--quiet" type="button" data-undo disabled>取り消す</button><button class="button button--quiet" type="button" data-redo disabled>やり直す</button><button class="button" type="button" data-preview>プレビュー</button><button class="button button--primary" type="button" data-check>公開前チェック</button></div>
+  </header>
+  <nav class="workflow" aria-label="作成手順"><ol><li class="is-done"><span class="step-no">1</span><span>ひな形</span></li><li class="is-current"><span class="step-no">2</span><span>配置と内容</span></li><li><span class="step-no">3</span><span>確認</span></li><li><span class="step-no">4</span><span>公開</span></li></ol><div class="placement-target">置き先：<strong>企業サイト「製品・技術」ページ内</strong></div></nav>
+
+  <main class="builder-workspace">
+    <aside class="builder-panel library-panel" aria-labelledby="library-title">
+      <div class="panel-head"><h2 id="library-title">パーツ</h2><p>ドラッグ、または選択して盤面のマスを押します。</p><input class="library-search" type="search" placeholder="パーツを検索" data-part-search></div>
+      <div class="category-tabs" role="tablist" aria-label="パーツ分類" data-categories></div>
+      <div class="part-list" data-part-list></div>
+      <p class="library-help">選択後は盤面のマスを押して配置できます。細かな移動は右側の矢印またはキーボードでも行えます。</p>
+    </aside>
+
+    <section class="stage" aria-labelledby="stage-title">
+      <div class="stage-toolbar"><div class="stage-toolbar__group"><button type="button" data-template-open>ひな形を変更</button><button type="button" data-fit>全体表示</button><button type="button" data-zoom-out aria-label="縮小">−</button><button type="button" data-zoom-in aria-label="拡大">＋</button></div><div class="stage-toolbar__group"><button type="button" class="is-active" data-view-mode="edit" aria-pressed="true">配置</button><button type="button" data-view-mode="visitor" aria-pressed="false">見る側で見る</button></div></div>
+      <div class="board-wrap"><div class="board-surface" data-board-surface><svg viewBox="0 0 820 600" role="application" aria-labelledby="stage-title board-help" data-board><title id="stage-title">斜め俯瞰の配置面</title><desc id="board-help">パーツを選択し、矢印キーで移動できます。Rで向きを変え、Deleteで削除します。</desc><g data-floor-layer></g><g data-grid-layer></g><g data-item-layer></g></svg><div class="board-guide">7列×5行／Web表示用の配置面</div><div class="board-status" data-board-status>パーツを選ぶか、配置済みのパーツを選択してください。</div></div><iframe class="live-preview" data-live-preview title="編集中のブースを来訪者として見る" hidden></iframe></div>
+    </section>
+
+    <aside class="builder-panel inspector-panel" aria-labelledby="inspector-title">
+      <div class="mobile-edit-note"><strong>スマートフォンでは内容を編集できます。</strong><p>細かな配置変更はPCで行ってください。公開面のスマートフォン表示はプレビューで確認できます。</p></div>
+      <div class="panel-head"><h2 id="inspector-title">選択中のパーツ</h2><p>役割と公開する内容を設定します。</p></div>
+      <div class="inspector-empty" data-inspector-empty>盤面または左の一覧からパーツを選んでください。</div>
+      <form class="inspector-form" data-inspector-form hidden>
+        <div class="selected-part"><span class="part-thumb" aria-hidden="true"></span><div><strong data-selected-name>パーツ名</strong><span data-selected-position>列1・行1・正面向き</span></div></div>
+        <div class="field"><label for="roleSelect">このパーツの役割</label><select id="roleSelect" data-role><option value="">役割を選択</option><option value="product">商品・サービス</option><option value="video">動画</option><option value="case">事例</option><option value="document">資料</option><option value="contact">問い合わせ</option><option value="event">実展示会</option><option value="decor">装飾（内容なし）</option></select></div>
+        <div class="field"><label for="contentSelect">開く内容</label><select id="contentSelect" data-content><option value="">内容を選択</option><option value="lm120">小型搬送ユニット LM-120</option><option value="vi40">外観検査ユニット VI-40</option><option value="video">搬送から検査までの90秒デモ</option><option value="case">工程改善の想定事例</option><option value="document">小型ライン改善の検討資料</option><option value="contact">技術担当への質問引継ぎ</option><option value="event">地域ものづくり技術展 2027</option></select></div>
+        <div class="field"><label for="labelInput">マップ上の名称</label><input id="labelInput" data-label maxlength="28"><p class="field-hint">初期値は展示内容の短い名前です。同じ展示につながるパーツは札を1枚共有します。</p></div>
+        <div class="field"><label for="altInput">画像を使えないときの説明</label><textarea id="altInput" data-alt></textarea></div>
+        <div class="part-warning" data-part-warning hidden>公開内容が未設定です。役割と開く内容を選んでください。</div>
+        <section class="inspector-section"><h3>位置と向き</h3><div class="move-pad" aria-label="パーツを移動"><button type="button" data-move="up" aria-label="奥へ移動">↑</button><button type="button" data-move="left" aria-label="左へ移動">←</button><button type="button" data-move="right" aria-label="右へ移動">→</button><button type="button" data-move="down" aria-label="手前へ移動">↓</button></div><div class="action-row"><button type="button" data-rotate>向きを変える</button><button type="button" data-duplicate>複製する</button><button class="danger" type="button" data-delete>削除する</button><button type="button" data-clear>選択を解除</button></div></section>
+      </form>
+    </aside>
+  </main>
+
+  <dialog data-template-dialog><div class="dialog-head"><div><h2>用途に近いひな形を選ぶ</h2><p>選んだ後で、パーツの追加・移動・内容変更ができます。</p></div><button class="dialog-close" type="button" data-template-close aria-label="閉じる">×</button></div><div class="template-list">
+    <button class="template-option" type="button" data-template="product"><span class="template-preview"><i></i><i></i><i></i></span><span><strong>商品を中心に見せる</strong><span>主力商品2点、説明パネル、資料、相談担当を配置します。</span></span><b>現在のひな形</b></button>
+    <button class="template-option" type="button" data-template="video"><span class="template-preview"><i></i><i></i><i></i></span><span><strong>動画と実演を中心に見せる</strong><span>大きなモニターと実演台を中心に配置します。</span></span><b>選ぶ</b></button>
+    <button class="template-option" type="button" data-template="document"><span class="template-preview"><i></i><i></i><i></i></span><span><strong>資料を中心に見せる</strong><span>資料棚と説明パネルを近くにまとめます。</span></span><b>選ぶ</b></button>
+    <button class="template-option" type="button" data-template="consult"><span class="template-preview"><i></i><i></i><i></i></span><span><strong>技術相談を中心に見せる</strong><span>担当者と相談カウンターを入り口側へ置きます。</span></span><b>選ぶ</b></button>
+    <button class="template-option" type="button" data-template="event"><span class="template-preview"><i></i><i></i><i></i></span><span><strong>実展示会と連動する</strong><span>出展案内、当日の展示、資料を一つの流れにします。</span></span><b>選ぶ</b></button>
+    <button class="template-option" type="button" data-template="small"><span class="template-preview"><i></i><i></i><i></i></span><span><strong>小さく始める</strong><span>商品、資料、問い合わせの3点だけで開始します。</span></span><b>選ぶ</b></button>
+  </div></dialog>
+
+  <dialog class="check-dialog" data-check-dialog><div class="dialog-head"><div><h2>公開前チェック</h2><p>マップと内容一覧を同時に確認します。</p></div><button class="dialog-close" type="button" data-check-close aria-label="閉じる">×</button></div><div class="check-body"><div class="check-summary"><div><span>確認済み</span><strong data-check-ok>0</strong></div><div><span>修正が必要</span><strong data-check-errors>0</strong></div><div><span>公開内容</span><strong data-check-count>0</strong></div></div><ul class="check-list" data-check-list></ul><div class="dialog-actions"><button class="button" type="button" data-check-preview>プレビュー</button><button class="button button--primary" type="button" data-publish>公開する</button></div></div></dialog>
+
+  <dialog class="preview-dialog" data-preview-dialog><div class="dialog-head"><div><h2>プレビュー</h2><p>マップと内容一覧、前後の企業サイト文脈を確認します。</p></div><button class="dialog-close" type="button" data-preview-close aria-label="閉じる">×</button></div><div class="preview-controls"><button type="button" class="is-active" data-preview-size="pc">PC</button><button type="button" data-preview-size="mobile">スマートフォン 390px</button></div><div class="preview-canvas"><iframe class="preview-frame" src="index.html#web-booth" title="公開ページのプレビュー" data-preview-frame></iframe></div></dialog>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+  <script src="data.js"></script>
+  <script src="scene.js"></script>
+  <script src="builder.js"></script>
+</body></html>

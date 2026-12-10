@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440">
+  <rect width="720" height="440" fill="#dce9e3"/>
+  <path d="M229 44h272v371H229z" fill="#9caea5"/>
+  <path d="M214 28h272v371H214z" fill="#fffdf5"/>
+  <path d="M214 28h11v371h-11z" fill="#236758"/>
+  <g font-family="sans-serif" fill="#193d33">
+    <text x="246" y="82" font-size="16">朝凪搬送技研</text>
+    <text x="246" y="136" font-size="24" font-weight="bold">小型ライン改善の</text>
+    <text x="246" y="172" font-size="24" font-weight="bold">検討資料</text>
+    <text x="246" y="226" font-size="13">設置条件・電源・ワーク寸法</text>
+  </g>
+  <path d="M246 199h207M254 300h183v27H254z M266 328v24m160-24v24 M318 300v-45h64v45m-43-26h21v16h-21z" fill="none" stroke="#256c5b" stroke-width="3"/>
+</svg>
