@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>設定・項目とタグ | SUN メール配信</title>
+    <link rel="stylesheet" href="/sun/mail-delivery/assets/mail_delivery.css">    <script type="module" src="/sun/mail-delivery/assets/preview.js"></script>
+</head>
+<body data-screen="SettingsFields" data-preview-root="/sun/mail-delivery">
+    <div class="md-shell">
+        <aside class="md-sidebar">
+            <div class="md-brand">
+                <span class="md-brand-icon">
+                    <svg aria-hidden="true" width="22" height="22"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+                </span>
+                <span><strong>SUN メール配信</strong><small>株式会社サンプル工業</small></span>
+            </div>
+            <div class="md-identity">
+                <small>ログイン中</small>
+                <strong id="preview-user">田中 直子</strong>
+                <span id="preview-role">役割：管理者</span>
+            </div>
+            <nav class="md-nav" aria-label="メール配信メニュー">
+                                                        <a class="nv" href="/sun/mail-delivery/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+                        <span>概要</span>
+                    </a>
+                                                        <a class="nv" href="/sun/mail-delivery/contacts/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5.2a3.5 3.5 0 010 5.6M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg>
+                        <span>名簿</span>
+                    </a>
+                                                        <a class="nv" href="/sun/mail-delivery/mails/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+                        <span>メール</span>
+                    </a>
+                                                        <a class="nv on" href="/sun/mail-delivery/settings/"
+                        aria-current="page">
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+                        <span>設定</span>
+                    </a>
+                            </nav>
+        </aside>
+        <main class="mn">
+            <div class="md-content" id="screen-content">
+                <p class="md-permission-note" id="preview-permissions" hidden></p>
+                <header style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; line-height: 1.4">設定</h1>
+<p class="m" style="margin: 0">管理者だけが変更できます。</p>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #D6DEE8">
+<a href="/sun/mail-delivery/settings/sender/" style="padding: 10px 16px; font-weight: 700; color: #4B5563">送信者の情報</a>
+<a href="/sun/mail-delivery/settings/" style="padding: 10px 16px; font-weight: 700; color: #4B5563">送信元アドレス</a>
+<a href="/sun/mail-delivery/settings/#members" style="padding: 10px 16px; font-weight: 700; color: #4B5563">社員アカウント</a>
+<a href="/sun/mail-delivery/settings/fields/" style="padding: 10px 16px; font-weight: 700; color: #171A1F; box-shadow: inset 0 -3px 0 #D9600B">項目とタグ</a>
+</div>
+
+<div class="g" style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start">
+<section class="c">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 12px">
+<div><h2 style="margin: 0; font-size: 16px">足した項目</h2><p class="m" style="margin: 4px 0 0; font-size: 13px">会社名や氏名などの基本の項目に加えて、10個まで足せます（いま3個）。</p></div>
+<button type="button" data-action="add-field" class="bs">項目を足す</button>
+</div>
+<div style="overflow-x: auto">
+<table class="t md-responsive-table" style="min-width: 520px">
+<thead><tr><th>項目の名前</th><th>種類</th><th>入っている人</th><th></th></tr></thead>
+<tbody>
+<tr><td data-label="項目の名前" style="white-space: nowrap"><strong>関心のある製品</strong></td><td data-label="種類">選択肢<div class="m" style="font-size: 12px">SK-100／SK-200／その他</div></td><td data-label="入っている人" class="n">412人</td><td style="text-align: right"><button type="button" data-action="edit-field" class="bq">編集</button></td></tr>
+<tr><td data-label="項目の名前"><strong>業種</strong></td><td data-label="種類">文字</td><td data-label="入っている人" class="n">968人</td><td style="text-align: right"><button type="button" data-action="edit-field" class="bq">編集</button></td></tr>
+<tr><td data-label="項目の名前"><strong>次回連絡日</strong></td><td data-label="種類">日付</td><td data-label="入っている人" class="n">57人</td><td style="text-align: right"><button type="button" data-action="edit-field" class="bq">編集</button></td></tr>
+</tbody>
+</table>
+</div>
+<h3 style="margin: 0; padding: 16px 20px 10px; border-top: 1px solid #D6DEE8; font-size: 14px">宛名が空のときに入れる言葉</h3>
+<div class="g" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 20px 18px">
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700">会社名が空のとき
+<input class="f" type="text" value="" placeholder="（何も入れない）"></label>
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700">姓が空のとき
+<input class="f" type="text" value="ご担当者"></label>
+</div>
+</section>
+
+<section class="c">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 12px">
+<h2 style="margin: 0; font-size: 16px">タグ</h2>
+<button type="button" data-action="add-tag" class="bs">タグを足す</button>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; font-size: 14px">
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-top: 1px solid #EBEEF2"><span class="p pn">既存のお客様</span><span class="m n" style="flex: 1; font-size: 13px">571人</span><button type="button" data-action="rename-tag" class="bq">名前を変える</button></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-top: 1px solid #EBEEF2"><span class="p pn">2026秋 産業展</span><span class="m n" style="flex: 1; font-size: 13px">353人</span><button type="button" data-action="rename-tag" class="bq">名前を変える</button></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-top: 1px solid #EBEEF2"><span class="p pn">代理店</span><span class="m n" style="flex: 1; font-size: 13px">64人</span><button type="button" data-action="rename-tag" class="bq">名前を変える</button></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-top: 1px solid #EBEEF2"><span class="p pn">2025春 展示会</span><span class="m n" style="flex: 1; font-size: 13px">208人</span><button type="button" data-action="rename-tag" class="bq">名前を変える</button></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-top: 1px solid #EBEEF2"><span class="p pn">資料請求</span><span class="m n" style="flex: 1; font-size: 13px">100人</span><button type="button" data-action="rename-tag" class="bq">名前を変える</button></li>
+</ul>
+<p class="m" style="margin: 0; padding: 12px 20px; border-top: 1px solid #EBEEF2; font-size: 12.5px">タグを消しても、名簿の人は消えません。</p>
+</section>
+</div>
+                <noscript><p class="m">見本の操作をお試しになるには、JavaScriptを有効にしてください。</p></noscript>
+                <footer class="md-preview-tools">
+    <span>操作の見本です。見本用の情報でお試しください。実際のメールは送信されません。</span>
+            <label>確認する役割
+            <select class="f" id="role-switch">
+                <option value="">画面に合わせる</option>
+                <option value="admin">管理者</option>
+                <option value="editor">配信担当</option>
+                <option value="viewer">閲覧のみ</option>
+            </select>
+        </label>
+        <button class="bq" type="button" data-action="reset">見本のデータを最初に戻す</button>
+</footer>
+            </div>
+        </main>
+    </div>
+    <dialog class="md-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
+        <form method="dialog">
+            <h2 id="preview-dialog-title"></h2>
+            <div class="md-dialog-fields"></div>
+            <p class="md-error" role="alert" hidden></p>
+            <div class="md-dialog-actions">
+                <button class="bq" value="cancel" formnovalidate>閉じる</button>
+                <button class="b" value="confirm">確定する</button>
+            </div>
+        </form>
+    </dialog>
+    <p class="md-status" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

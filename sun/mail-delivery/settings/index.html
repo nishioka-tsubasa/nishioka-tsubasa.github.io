@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>設定・送信元アドレス | SUN メール配信</title>
+    <link rel="stylesheet" href="/sun/mail-delivery/assets/mail_delivery.css">    <script type="module" src="/sun/mail-delivery/assets/preview.js"></script>
+</head>
+<body data-screen="Settings" data-preview-root="/sun/mail-delivery">
+    <div class="md-shell">
+        <aside class="md-sidebar">
+            <div class="md-brand">
+                <span class="md-brand-icon">
+                    <svg aria-hidden="true" width="22" height="22"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+                </span>
+                <span><strong>SUN メール配信</strong><small>株式会社サンプル工業</small></span>
+            </div>
+            <div class="md-identity">
+                <small>ログイン中</small>
+                <strong id="preview-user">田中 直子</strong>
+                <span id="preview-role">役割：管理者</span>
+            </div>
+            <nav class="md-nav" aria-label="メール配信メニュー">
+                                                        <a class="nv" href="/sun/mail-delivery/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+                        <span>概要</span>
+                    </a>
+                                                        <a class="nv" href="/sun/mail-delivery/contacts/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5.2a3.5 3.5 0 010 5.6M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg>
+                        <span>名簿</span>
+                    </a>
+                                                        <a class="nv" href="/sun/mail-delivery/mails/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+                        <span>メール</span>
+                    </a>
+                                                        <a class="nv on" href="/sun/mail-delivery/settings/"
+                        aria-current="page">
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+                        <span>設定</span>
+                    </a>
+                            </nav>
+        </aside>
+        <main class="mn">
+            <div class="md-content" id="screen-content">
+                <p class="md-permission-note" id="preview-permissions" hidden></p>
+                <header style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; line-height: 1.4">設定</h1>
+<p class="m" style="margin: 0">管理者だけが変更できます。</p>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #D6DEE8">
+<a href="/sun/mail-delivery/settings/sender/" style="padding: 10px 16px; font-weight: 700; color: #4B5563">送信者の情報</a>
+<a href="#sender-domain" style="padding: 10px 16px; font-weight: 700; color: #171A1F; box-shadow: inset 0 -3px 0 #D9600B">送信元アドレス</a>
+<a href="#members" style="padding: 10px 16px; font-weight: 700; color: #4B5563">社員アカウント</a>
+<a href="/sun/mail-delivery/settings/fields/" style="padding: 10px 16px; font-weight: 700; color: #4B5563">項目とタグ</a>
+</div>
+
+<section class="c" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 18px 20px">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 16px">いまの送信元</h2><span class="p py">共通アドレス</span></div>
+<p style="margin: 0; font-size: 15px"><strong>株式会社サンプル工業 営業部</strong> <span class="m">＜sample-kogyo@mail.sun-news.example＞</span></p>
+<p class="m" style="margin: 0; font-size: 13px">返信は info@sample-kogyo.example に届きます。1日1,000通・名簿3,000人まで送れます。</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 200px"><span class="m" style="font-size: 12.5px; font-weight: 700">今日送った数</span><div class="n" style="font-size: 20px; font-weight: 700">0 <span style="font-size: 13px; font-weight: 500">／ 1,000通</span></div></div>
+</section>
+
+<section class="c" id="sender-domain">
+<div style="padding: 18px 20px 14px">
+<h2 style="margin: 0; font-size: 16px">自社のアドレスから送れるようにする</h2>
+<p class="m" style="margin: 4px 0 0; font-size: 13.5px">自社のドメイン（sample-kogyo.example）に、下の3つの情報を登録すると切り替わります。登録は、ドメインを管理している方やホームページの業者さんにお願いしてください。</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 20px; border-top: 1px solid #EBEEF2; background: #F6F7F9">
+<label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; flex: 1 1 320px">送信に使うアドレス
+<input class="f" type="text" value="news@sample-kogyo.example" style="flex: 1; min-width: 0"></label>
+<button type="button" data-action="copy-dns" class="bq" style="min-height: 40px"><svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V4H4v12h4"/></svg>
+依頼用の文面をコピー</button>
+</div>
+<div style="overflow-x: auto">
+<table class="t md-responsive-table" style="min-width: 900px">
+<thead><tr><th style="width: 200px">何のための情報か</th><th style="width: 90px">種類</th><th>名前</th><th>値</th><th style="width: 110px">状態</th></tr></thead>
+<tbody>
+<tr><td data-label="何のための情報か"><strong>送ってよいサーバーの届け出</strong><div class="m" style="font-size: 12px">SPF</div></td><td data-label="種類">TXT</td><td data-label="名前" style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; white-space: nowrap">sample-kogyo.example</td><td data-label="値" style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; white-space: nowrap">v=spf1 include:mail.sun-news.example ~all</td><td data-label="状態"><span class="p pg">確認済み</span></td></tr>
+<tr><td data-label="何のための情報か"><strong>メールへの電子署名</strong><div class="m" style="font-size: 12px">DKIM</div></td><td data-label="種類">CNAME</td><td data-label="名前" style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; white-space: nowrap">sun1._domainkey.sample-kogyo.example</td><td data-label="値" style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; white-space: nowrap">sun1.dkim.sun-news.example</td><td data-label="状態"><span class="p pr">見つかりません</span></td></tr>
+<tr><td data-label="何のための情報か"><strong>なりすまし時の扱いの宣言</strong><div class="m" style="font-size: 12px">DMARC</div></td><td data-label="種類">TXT</td><td data-label="名前" style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; white-space: nowrap">_dmarc.sample-kogyo.example</td><td data-label="値" style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; white-space: nowrap">v=DMARC1; p=none</td><td data-label="状態"><span class="p pn">未確認</span></td></tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-top: 1px solid #D6DEE8">
+<span class="m" style="font-size: 13px">前回の確認：12月8日 10:30。登録してから反映まで、数時間かかることがあります。</span>
+<button type="button" data-action="check-dns" class="b">設定を確認する</button>
+</div>
+</section>
+
+<section class="c" id="members">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 14px">
+<div><h2 style="margin: 0; font-size: 16px">社員アカウント</h2><p class="m" style="margin: 4px 0 0; font-size: 13px">社員ごとにログインします。名簿は全員で共有します。</p></div>
+<button type="button" data-action="invite-employee" class="bs">社員を招待する</button>
+</div>
+<div style="overflow-x: auto">
+<table class="t md-responsive-table" style="min-width: 720px">
+<thead><tr><th>氏名</th><th>メールアドレス</th><th style="width: 170px">役割</th><th style="text-align: right">担当している人</th><th>反応のお知らせ</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td data-label="氏名"><strong>田中 直子</strong></td><td data-label="メールアドレス" class="m">tanaka@sample-kogyo.example</td><td data-label="役割"><select class="f" aria-label="田中 直子の役割" style="height: 36px; width: 100%"><option>管理者</option><option>配信担当</option><option>閲覧のみ</option></select></td><td data-label="担当している人" class="n" style="text-align: right">486人</td><td data-label="反応のお知らせ" class="m">翌朝まとめて</td><td data-label="状態"><span class="p pg">利用中</span></td></tr>
+<tr><td data-label="氏名"><strong>佐藤 美咲</strong></td><td data-label="メールアドレス" class="m">sato@sample-kogyo.example</td><td data-label="役割"><select class="f" aria-label="佐藤 美咲の役割" style="height: 36px; width: 100%"><option>配信担当</option><option>管理者</option><option>閲覧のみ</option></select></td><td data-label="担当している人" class="n" style="text-align: right">212人</td><td data-label="反応のお知らせ" class="m">翌朝まとめて</td><td data-label="状態"><span class="p pg">利用中</span></td></tr>
+<tr><td data-label="氏名"><strong>高橋 健</strong></td><td data-label="メールアドレス" class="m">takahashi@sample-kogyo.example</td><td data-label="役割"><select class="f" aria-label="高橋 健の役割" style="height: 36px; width: 100%"><option>閲覧のみ</option><option>管理者</option><option>配信担当</option></select></td><td data-label="担当している人" class="n" style="text-align: right">538人</td><td data-label="反応のお知らせ" class="m">その場で</td><td data-label="状態"><span class="p pg">利用中</span></td></tr>
+<tr><td data-label="氏名"><strong>森 一郎</strong></td><td data-label="メールアドレス" class="m">mori@sample-kogyo.example</td><td data-label="役割" class="m">配信担当</td><td data-label="担当している人" class="n" style="text-align: right">48人</td><td data-label="反応のお知らせ" class="m">—</td><td data-label="状態"><span class="p pn">停止中（退職）</span> <button type="button" data-action="reassign-employee" style="font-size: 13px; font-weight: 700; margin-left: 6px">担当を付け替える</button></td></tr>
+</tbody>
+</table>
+</div>
+<div class="g" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid #D6DEE8; font-size: 13px">
+<div style="padding: 14px 20px"><strong>管理者</strong><div class="m">すべての操作。名簿の書き出しと設定はこの役割だけ。</div></div>
+<div style="padding: 14px 20px; border-left: 1px solid #EBEEF2"><strong>配信担当</strong><div class="m">名簿の登録・取り込み、メールの作成と送信。</div></div>
+<div style="padding: 14px 20px; border-left: 1px solid #EBEEF2"><strong>閲覧のみ</strong><div class="m">名簿と配信結果を見るだけ。</div></div>
+</div>
+</section>
+                <noscript><p class="m">見本の操作をお試しになるには、JavaScriptを有効にしてください。</p></noscript>
+                <footer class="md-preview-tools">
+    <span>操作の見本です。見本用の情報でお試しください。実際のメールは送信されません。</span>
+            <label>確認する役割
+            <select class="f" id="role-switch">
+                <option value="">画面に合わせる</option>
+                <option value="admin">管理者</option>
+                <option value="editor">配信担当</option>
+                <option value="viewer">閲覧のみ</option>
+            </select>
+        </label>
+        <button class="bq" type="button" data-action="reset">見本のデータを最初に戻す</button>
+</footer>
+            </div>
+        </main>
+    </div>
+    <dialog class="md-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
+        <form method="dialog">
+            <h2 id="preview-dialog-title"></h2>
+            <div class="md-dialog-fields"></div>
+            <p class="md-error" role="alert" hidden></p>
+            <div class="md-dialog-actions">
+                <button class="bq" value="cancel" formnovalidate>閉じる</button>
+                <button class="b" value="confirm">確定する</button>
+            </div>
+        </form>
+    </dialog>
+    <p class="md-status" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

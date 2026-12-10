@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>名簿 | SUN メール配信</title>
+    <link rel="stylesheet" href="/sun/mail-delivery/assets/mail_delivery.css">    <script type="module" src="/sun/mail-delivery/assets/preview.js"></script>
+</head>
+<body data-screen="Contacts" data-preview-root="/sun/mail-delivery">
+    <div class="md-shell">
+        <aside class="md-sidebar">
+            <div class="md-brand">
+                <span class="md-brand-icon">
+                    <svg aria-hidden="true" width="22" height="22"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+                </span>
+                <span><strong>SUN メール配信</strong><small>株式会社サンプル工業</small></span>
+            </div>
+            <div class="md-identity">
+                <small>ログイン中</small>
+                <strong id="preview-user">佐藤 美咲</strong>
+                <span id="preview-role">役割：配信担当</span>
+            </div>
+            <nav class="md-nav" aria-label="メール配信メニュー">
+                                                        <a class="nv" href="/sun/mail-delivery/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+                        <span>概要</span>
+                    </a>
+                                                        <a class="nv on" href="/sun/mail-delivery/contacts/"
+                        aria-current="page">
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5.2a3.5 3.5 0 010 5.6M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg>
+                        <span>名簿</span>
+                    </a>
+                                                        <a class="nv" href="/sun/mail-delivery/mails/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+                        <span>メール</span>
+                    </a>
+                                                        <a class="nv" href="/sun/mail-delivery/settings/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+                        <span>設定</span>
+                    </a>
+                            </nav>
+        </aside>
+        <main class="mn">
+            <div class="md-content" id="screen-content">
+                <p class="md-permission-note" id="preview-permissions" hidden></p>
+                <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; line-height: 1.4">名簿</h1>
+<p class="m" style="margin: 0">社内で共有している名刺の一覧です。全1,284人。</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" data-action="add-contact" class="bq" style="min-height: 44px">1人ずつ追加</button>
+<a class="b" href="/sun/mail-delivery/import/"><svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>
+CSVを取り込む</a>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-action="contact-filter:all" class="bq" style="border-color: #171A1F; background: #171A1F; color: #fff">すべて 1,284</button>
+<button type="button" data-action="contact-filter:mine" class="bq">自分の担当 212</button>
+<button type="button" data-action="contact-filter:active" class="bq">配信中 1,236</button>
+<button type="button" data-action="contact-filter:stopped" class="bq">停止 31</button>
+<button type="button" data-action="contact-filter:bounced" class="bq">届かない 17</button>
+</div>
+
+<section class="c">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #D6DEE8">
+<label style="position: relative; flex: 1 1 260px; display: flex; align-items: center">
+<span style="position: absolute; left: 12px; display: flex; color: #4B5563"><svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+</span>
+<input class="f" type="search" aria-label="名簿を検索" placeholder="氏名・会社名・メールで検索" style="width: 100%; padding-left: 38px">
+</label>
+<select class="f" aria-label="タグで絞る"><option>タグ：すべて</option><option>2026秋 産業展</option><option>既存のお客様</option><option>代理店</option></select>
+<select class="f" aria-label="担当者で絞る"><option>担当者：すべて</option><option>佐藤 美咲</option><option>高橋 健</option><option>田中 直子</option></select>
+<select class="f" aria-label="入手経路で絞る"><option>入手経路：すべて</option><option>名刺交換</option><option>サイトのフォーム</option><option>登録フォーム</option></select>
+<select class="f" id="contact-sort" aria-label="名簿の並べ替え"><option value="">登録順</option><option value="name">氏名順</option><option value="company">会社名順</option><option value="newest">新しい順</option></select>
+<button type="button" data-action="apply-contact-filter" class="bs" style="min-height: 40px">絞り込む</button>
+</div>
+<div style="overflow-x: auto">
+<table class="t md-responsive-table" style="min-width: 920px">
+<thead><tr><th style="width: 40px"><input type="checkbox" aria-label="すべて選ぶ"></th><th>氏名 ／ 会社</th><th>メールアドレス</th><th>タグ</th><th>担当者</th><th>状態</th><th>最近の反応</th></tr></thead>
+<tbody>
+<tr data-id="yamada"><td><input type="checkbox" aria-label="山田 太郎を選ぶ"></td><td data-label="氏名 ／ 会社"><a href="/sun/mail-delivery/contacts/detail/?id=yamada" style="font-weight: 700">山田 太郎</a><div class="m" style="font-size: 12.5px">東和精機株式会社・購買部 課長</div></td><td data-label="メールアドレス" class="m" style="white-space: nowrap; font-size: 13px">t.yamada@towa-seiki.example</td><td data-label="タグ"><span class="p pn">2026秋 産業展</span></td><td data-label="担当者" style="white-space: nowrap">佐藤 美咲</td><td data-label="状態"><span class="p pg">配信中</span></td><td data-label="最近の反応" class="m" style="font-size: 12.5px; white-space: nowrap">11/18 PDFを開いた</td></tr>
+<tr data-id="suzuki"><td><input type="checkbox" aria-label="鈴木 恵を選ぶ"></td><td data-label="氏名 ／ 会社"><a href="/sun/mail-delivery/contacts/detail/?id=suzuki" style="font-weight: 700">鈴木 恵</a><div class="m" style="font-size: 12.5px">北陽物流株式会社・総務部</div></td><td data-label="メールアドレス" class="m" style="white-space: nowrap; font-size: 13px">suzuki@hokuyo-logi.example</td><td data-label="タグ"><span class="p pn">既存のお客様</span></td><td data-label="担当者" style="white-space: nowrap">高橋 健</td><td data-label="状態"><span class="p pg">配信中</span></td><td data-label="最近の反応" class="m" style="font-size: 12.5px; white-space: nowrap">11/18 リンクを押した</td></tr>
+<tr data-id="ito"><td><input type="checkbox" aria-label="伊藤 大輔を選ぶ"></td><td data-label="氏名 ／ 会社"><a href="/sun/mail-delivery/contacts/detail/?id=ito" style="font-weight: 700">伊藤 大輔</a><div class="m" style="font-size: 12.5px">みなと建設株式会社・工事部 部長</div></td><td data-label="メールアドレス" class="m" style="white-space: nowrap; font-size: 13px">d.ito@minato-kensetsu.example</td><td data-label="タグ"><span class="p pn">2026秋 産業展</span></td><td data-label="担当者" style="white-space: nowrap">佐藤 美咲</td><td data-label="状態"><span class="p pn">停止</span></td><td data-label="最近の反応" class="m" style="font-size: 12.5px; white-space: nowrap">11/19 配信停止</td></tr>
+<tr data-id="watanabe"><td><input type="checkbox" aria-label="渡辺 由美を選ぶ"></td><td data-label="氏名 ／ 会社"><a href="/sun/mail-delivery/contacts/detail/?id=watanabe" style="font-weight: 700">渡辺 由美</a><div class="m" style="font-size: 12.5px">株式会社青葉商事・営業企画</div></td><td data-label="メールアドレス" class="m" style="white-space: nowrap; font-size: 13px">watanabe@aoba-shoji.example</td><td data-label="タグ"><span class="p pn">代理店</span></td><td data-label="担当者" style="white-space: nowrap">田中 直子</td><td data-label="状態"><span class="p pg">配信中</span></td><td data-label="最近の反応" class="m" style="font-size: 12.5px; white-space: nowrap">11/18 開いた</td></tr>
+<tr data-id="nakamura"><td><input type="checkbox" aria-label="中村 聡を選ぶ"></td><td data-label="氏名 ／ 会社"><a href="/sun/mail-delivery/contacts/detail/?id=nakamura" style="font-weight: 700">中村 聡</a><div class="m" style="font-size: 12.5px">中央化工株式会社・技術開発室</div></td><td data-label="メールアドレス" class="m" style="white-space: nowrap; font-size: 13px">nakamura@chuo-kako.example</td><td data-label="タグ"><span class="p pn">2026秋 産業展</span></td><td data-label="担当者" style="white-space: nowrap">高橋 健</td><td data-label="状態"><span class="p pr">届かない</span></td><td data-label="最近の反応" class="m" style="font-size: 12.5px; white-space: nowrap">11/18 あて先不明</td></tr>
+<tr data-id="kobayashi"><td><input type="checkbox" aria-label="小林 真一を選ぶ"></td><td data-label="氏名 ／ 会社"><a href="/sun/mail-delivery/contacts/detail/?id=kobayashi" style="font-weight: 700">小林 真一</a><div class="m" style="font-size: 12.5px">小林鉄工所・代表</div></td><td data-label="メールアドレス" class="m" style="white-space: nowrap; font-size: 13px">info@kobayashi-tekko.example</td><td data-label="タグ"><span class="p pn">既存のお客様</span></td><td data-label="担当者" style="white-space: nowrap">佐藤 美咲</td><td data-label="状態"><span class="p pg">配信中</span></td><td data-label="最近の反応" class="m" style="font-size: 12.5px; white-space: nowrap">10/29 PDFを開いた</td></tr>
+<tr data-id="kato"><td><input type="checkbox" aria-label="加藤 理沙を選ぶ"></td><td data-label="氏名 ／ 会社"><a href="/sun/mail-delivery/contacts/detail/?id=kato" style="font-weight: 700">加藤 理沙</a><div class="m" style="font-size: 12.5px">株式会社ひかり電設・資材課</div></td><td data-label="メールアドレス" class="m" style="white-space: nowrap; font-size: 13px">kato@hikari-densetsu.example</td><td data-label="タグ"><span class="p pn">2026秋 産業展</span></td><td data-label="担当者" style="white-space: nowrap">田中 直子</td><td data-label="状態"><span class="p py">確認待ち</span></td><td data-label="最近の反応" class="m" style="font-size: 12.5px; white-space: nowrap">まだ送っていません</td></tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid #D6DEE8">
+<span class="m" style="font-size: 12.5px">停止・届かない人には、どのメールも送られません。停止を戻せるのはご本人だけです。</span>
+<div style="display: flex; align-items: center; gap: 8px"><span class="m n" style="font-size: 13px">1〜50 ／ 1,284人</span><button type="button" data-action="contact-page:previous" class="bq">前へ</button><button type="button" data-action="contact-page:next" class="bq">次へ</button></div>
+</div>
+</section>
+                <noscript><p class="m">見本の操作をお試しになるには、JavaScriptを有効にしてください。</p></noscript>
+                <footer class="md-preview-tools">
+    <span>操作の見本です。見本用の情報でお試しください。実際のメールは送信されません。</span>
+            <label>確認する役割
+            <select class="f" id="role-switch">
+                <option value="">画面に合わせる</option>
+                <option value="admin">管理者</option>
+                <option value="editor">配信担当</option>
+                <option value="viewer">閲覧のみ</option>
+            </select>
+        </label>
+        <button class="bq" type="button" data-action="reset">見本のデータを最初に戻す</button>
+</footer>
+            </div>
+        </main>
+    </div>
+    <dialog class="md-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
+        <form method="dialog">
+            <h2 id="preview-dialog-title"></h2>
+            <div class="md-dialog-fields"></div>
+            <p class="md-error" role="alert" hidden></p>
+            <div class="md-dialog-actions">
+                <button class="bq" value="cancel" formnovalidate>閉じる</button>
+                <button class="b" value="confirm">確定する</button>
+            </div>
+        </form>
+    </dialog>
+    <p class="md-status" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

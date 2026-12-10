@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>メールを作る | SUN メール配信</title>
+    <link rel="stylesheet" href="/sun/mail-delivery/assets/mail_delivery.css">    <script type="module" src="/sun/mail-delivery/assets/preview.js"></script>
+</head>
+<body data-screen="Compose" data-preview-root="/sun/mail-delivery">
+    <div class="md-shell">
+        <aside class="md-sidebar">
+            <div class="md-brand">
+                <span class="md-brand-icon">
+                    <svg aria-hidden="true" width="22" height="22"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+                </span>
+                <span><strong>SUN メール配信</strong><small>株式会社サンプル工業</small></span>
+            </div>
+            <div class="md-identity">
+                <small>ログイン中</small>
+                <strong id="preview-user">佐藤 美咲</strong>
+                <span id="preview-role">役割：配信担当</span>
+            </div>
+            <nav class="md-nav" aria-label="メール配信メニュー">
+                                                        <a class="nv" href="/sun/mail-delivery/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+                        <span>概要</span>
+                    </a>
+                                                        <a class="nv" href="/sun/mail-delivery/contacts/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5.2a3.5 3.5 0 010 5.6M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg>
+                        <span>名簿</span>
+                    </a>
+                                                        <a class="nv on" href="/sun/mail-delivery/mails/"
+                        aria-current="page">
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+                        <span>メール</span>
+                    </a>
+                                                        <a class="nv" href="/sun/mail-delivery/settings/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+                        <span>設定</span>
+                    </a>
+                            </nav>
+        </aside>
+        <main class="mn">
+            <div class="md-content" id="screen-content">
+                <p class="md-permission-note" id="preview-permissions" hidden></p>
+                <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; line-height: 1.4">メールを作る</h1>
+<p class="m" style="margin: 0; font-size: 13px">下書きは自動で保存されます（10:42 に保存）</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" data-action="test-mail" class="bq" style="min-height: 44px">自分にテスト送信</button>
+<button type="button" data-action="choose-audience" class="b">送り先を選ぶ<svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</button>
+</div>
+</header>
+
+<ol class="g2" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; font-weight: 700">
+<li style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 6px; background: #171A1F; color: #fff"><span class="n">1</span>内容を作る</li>
+<li style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 6px; background: #ECEFF3; color: #3F4A57"><span class="n">2</span>送り先を選ぶ</li>
+<li style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 6px; background: #ECEFF3; color: #3F4A57"><span class="n">3</span>確認する</li>
+<li style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 6px; background: #ECEFF3; color: #3F4A57"><span class="n">4</span>送る</li>
+</ol>
+
+<section class="c" style="display: flex; flex-direction: column; gap: 12px; padding: 18px 20px">
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700">件名
+<input class="f" type="text" value="【ご案内】年末年始の営業日と新カタログのお届け" style="height: 44px; font-size: 15px"></label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px">
+<span class="m">差し込み：</span>
+<button type="button" data-action="merge:会社名" class="bq" style="min-height: 30px; padding: 0 10px; font-size: 12.5px">会社名</button>
+<button type="button" data-action="merge:部署" class="bq" style="min-height: 30px; padding: 0 10px; font-size: 12.5px">部署</button>
+<button type="button" data-action="merge:姓" class="bq" style="min-height: 30px; padding: 0 10px; font-size: 12.5px">姓</button>
+<button type="button" data-action="merge:名" class="bq" style="min-height: 30px; padding: 0 10px; font-size: 12.5px">名</button>
+<span class="m" style="font-size: 12.5px">押すと、送る相手ごとの内容に置き換わる印が入ります。</span>
+</div>
+</section>
+
+<div class="g" style="display: grid; grid-template-columns: 168px minmax(0, 1fr) 280px; gap: 16px; align-items: start">
+<section class="c" style="display: flex; flex-direction: column; gap: 6px; padding: 14px 12px">
+<h2 style="margin: 0 0 4px; padding: 0 4px; font-size: 13px">部品を足す</h2>
+<button type="button" data-action="block:heading" class="bq" style="justify-content: flex-start; min-height: 40px"><svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M6 5v14M18 5v14M6 12h12"/></svg>
+見出し</button>
+<button type="button" data-action="block:body" class="bq" style="justify-content: flex-start; min-height: 40px"><svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M5 6h14M5 11h14M5 16h9"/></svg>
+文章</button>
+<button type="button" data-action="block:image" class="bq" style="justify-content: flex-start; min-height: 40px"><svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9.5" r="1.5"/></svg>
+画像</button>
+<button type="button" data-action="block:link" class="bq" style="justify-content: flex-start; min-height: 40px"><svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M9 12h6"/></svg>
+ボタン</button>
+<button type="button" data-action="add-pdf" class="bq" style="justify-content: flex-start; min-height: 40px"><svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>
+PDF</button>
+<button type="button" data-action="block:line" class="bq" style="justify-content: flex-start; min-height: 40px"><svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M3 12h18"/></svg>
+区切り線</button>
+<div style="margin: 8px 0 0; padding: 10px 4px 0; border-top: 1px solid #EBEEF2; display: flex; flex-direction: column; gap: 6px">
+<button type="button" data-action="use-article" class="bs" style="justify-content: flex-start; min-height: 40px; white-space: normal; text-align: left; line-height: 1.4; padding: 6px 12px"><svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M7 9h6M7 13h10M7 16.5h10"/></svg>
+サイトの記事から入れる</button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span class="m" style="font-size: 13px; font-weight: 700">受け手に届く見た目</span>
+<div style="display: flex; gap: 6px"><button type="button" data-action="device:desktop" class="bq" style="border-color: #171A1F; background: #171A1F; color: #fff">パソコン</button><button type="button" data-action="device:phone" class="bq">スマホ</button></div>
+</div>
+<div class="c" style="padding: 26px 20px; background: #EEF0F3">
+<div style="max-width: 560px; margin: 0 auto; background: #fff; border: 1px solid #D6DEE8; display: flex; flex-direction: column">
+<div style="padding: 20px 28px; border-bottom: 3px solid #1B4E7A; font-size: 17px; font-weight: 700; color: #1B4E7A">株式会社サンプル工業</div>
+<div style="padding: 24px 28px 6px; font-size: 14px; line-height: 1.9"><span style="padding: 2px 6px; border-radius: 4px; background: #FFF4EA; color: #8F4107; font-weight: 700">会社名</span> <span style="padding: 2px 6px; border-radius: 4px; background: #FFF4EA; color: #8F4107; font-weight: 700">姓</span> 様</div>
+<h2 style="margin: 0; padding: 10px 28px 4px; font-size: 20px; line-height: 1.5">年末年始の営業日と、2027年版カタログのご案内</h2>
+<p style="margin: 0; padding: 8px 28px; font-size: 14px; line-height: 1.9">いつもお世話になっております。年末年始は12月29日（火）から1月4日（月）までお休みをいただきます。年内の出荷は12月25日（金）のご注文分までとなります。</p>
+<p style="margin: 0; padding: 8px 28px; font-size: 14px; line-height: 1.9">あわせて、2027年版の総合カタログができましたのでお届けします。</p>
+<div style="margin: 14px 28px; padding: 16px 18px; border: 2px solid #D9600B; border-radius: 6px; display: flex; align-items: center; gap: 14px; background: #FFFBF7">
+<span style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px; background: #FBE3E1; color: #9B1C14"><svg aria-hidden="true" width="22" height="22"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>
+</span>
+<span style="flex: 1; display: flex; flex-direction: column; min-width: 0"><strong style="font-size: 14px">2027年版 総合カタログ</strong><span class="m" style="font-size: 12.5px">PDF・8.4MB</span></span>
+<span style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 4px; background: #1B4E7A; color: #fff; font-size: 13.5px; font-weight: 700; white-space: nowrap"><a class="md-preview-link" href="/sun/mail-delivery/r/pdf/">資料を開く</a></span>
+</div>
+<p style="margin: 0; padding: 8px 28px 22px; font-size: 14px; line-height: 1.9">ご不明な点は、担当までお気軽にお問い合わせください。</p>
+<div style="padding: 18px 28px 22px; border-top: 1px solid #D6DEE8; background: #F6F7F9; font-size: 12px; line-height: 1.8; color: #4B5563">
+<div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-weight: 700; color: #3F4A57"><svg aria-hidden="true" width="14" height="14"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+この部分は必ず入ります（消せません）</div>
+株式会社サンプル工業　〒000-0000 東京都〇〇区〇〇 1-2-3<br>
+お問い合わせ：03-0000-0000 ／ info@sample-kogyo.example<br>
+このメールは、名刺交換などでご縁のあった方にお送りしています。<br>
+<a style="color: #1B4E7A; text-decoration: underline" href="/sun/mail-delivery/r/unsubscribe/">配信停止はこちら</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="c" style="display: flex; flex-direction: column; gap: 14px; padding: 18px 18px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="display: flex; color: #B4530A"><svg aria-hidden="true" width="20" height="20"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>
+</span><h2 style="margin: 0; font-size: 15px">選んでいる部品：PDF</h2></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 6px; background: #F6F7F9">
+<strong style="font-size: 13.5px; word-break: break-all">catalog_2027.pdf</strong>
+<span class="m" style="font-size: 12.5px">8.4MB・24ページ</span>
+<button type="button" data-action="replace-pdf" class="bq" style="align-self: flex-start; margin-top: 6px">ファイルを替える</button>
+</div>
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700">表示する名前
+<input class="f" type="text" value="2027年版 総合カタログ"></label>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 700">送り方</legend>
+<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 2px solid #D9600B; border-radius: 6px; background: #FFFBF7"><input type="radio" name="pdfway" checked style="margin-top: 5px"><span><strong>ボタンで開く</strong> <span class="p pg" style="height: 20px; font-size: 11px">おすすめ</span><span class="m" style="display: block; font-size: 12.5px">届きやすく、誰が開いたか分かります。送った後でも差し替えられます。</span></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid #C5CED9; border-radius: 6px; opacity: .85"><input type="radio" name="pdfway" disabled style="margin-top: 5px"><span><strong>メールに直接付ける</strong><span class="m" style="display: block; font-size: 12.5px">合計2MBまで。このPDFは8.4MBのため選べません。</span></span></label>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700">開ける期間
+<select class="f"><option>送信から90日間</option><option>送信から30日間</option><option>期限なし</option></select></label>
+</section>
+</div>
+                <noscript><p class="m">見本の操作をお試しになるには、JavaScriptを有効にしてください。</p></noscript>
+                <footer class="md-preview-tools">
+    <span>操作の見本です。見本用の情報でお試しください。実際のメールは送信されません。</span>
+            <label>確認する役割
+            <select class="f" id="role-switch">
+                <option value="">画面に合わせる</option>
+                <option value="admin">管理者</option>
+                <option value="editor">配信担当</option>
+                <option value="viewer">閲覧のみ</option>
+            </select>
+        </label>
+        <button class="bq" type="button" data-action="reset">見本のデータを最初に戻す</button>
+</footer>
+            </div>
+        </main>
+    </div>
+    <dialog class="md-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
+        <form method="dialog">
+            <h2 id="preview-dialog-title"></h2>
+            <div class="md-dialog-fields"></div>
+            <p class="md-error" role="alert" hidden></p>
+            <div class="md-dialog-actions">
+                <button class="bq" value="cancel" formnovalidate>閉じる</button>
+                <button class="b" value="confirm">確定する</button>
+            </div>
+        </form>
+    </dialog>
+    <p class="md-status" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

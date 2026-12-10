@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>配信停止の完了 | SUN メール配信</title>
+    <link rel="stylesheet" href="/sun/mail-delivery/assets/mail_delivery.css">    <script type="module" src="/sun/mail-delivery/assets/preview.js"></script>
+</head>
+<body data-screen="UnsubscribeDone" data-preview-root="/sun/mail-delivery">
+    <main class="md-recipient" id="screen-content">
+        <div data-recipient-brand style="padding: 22px 24px; border-bottom: 3px solid #1B4E7A; font-size: 17px; font-weight: 700; color: #1B4E7A">株式会社サンプル工業</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 32px 24px 24px">
+<span style="display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #E3F4EA; color: #17603A"><svg aria-hidden="true" width="26" height="26"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</span>
+<h1 style="margin: 0; font-size: 24px; line-height: 1.5">配信を停止しました</h1>
+<p style="margin: 0">t.ya•••@towa-seiki.example あてのご案内メールは、今後お送りしません。これまでお読みいただき、ありがとうございました。</p>
+<fieldset style="margin: 0; padding: 18px; border: 1px solid #D6DEE8; border-radius: 6px; display: flex; flex-direction: column; gap: 6px">
+<legend style="padding: 0 6px; font-size: 14px; font-weight: 700">よろしければ理由を教えてください（任意）</legend>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="radio" name="why" style="width: 20px; height: 20px">内容が自分に合わない</label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="radio" name="why" style="width: 20px; height: 20px">届く回数が多い</label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="radio" name="why" style="width: 20px; height: 20px">登録した覚えがない</label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="radio" name="why" style="width: 20px; height: 20px">その他</label>
+<button type="button" data-action="unsubscribe-reason" style="margin-top: 6px; min-height: 48px; border: 1px solid #1B4E7A; border-radius: 6px; background: #fff; color: #1B4E7A; font: 700 15px/1 inherit; font-family: inherit; cursor: pointer">理由を送る</button>
+</fieldset>
+<p style="margin: 0; font-size: 13.5px; color: #4B5563">間違えて停止した場合は、<button type="button" data-action="undo-unsubscribe" class="md-inline-button" style="color: #1B4E7A; font-weight: 700; text-decoration: underline">こちらから元に戻せます</button>（30日以内）。</p>
+</div>
+<div style="padding: 18px 24px 26px; border-top: 1px solid #D6DEE8; font-size: 12px; line-height: 1.8; color: #4B5563">株式会社サンプル工業<br>〒000-0000 東京都〇〇区〇〇 1-2-3<br>お問い合わせ：03-0000-0000</div>
+        <footer class="md-preview-tools">
+    <span>操作の見本です。見本用の情報でお試しください。実際のメールは送信されません。</span>
+        <button class="bq" type="button" data-action="reset">見本のデータを最初に戻す</button>
+</footer>
+    </main>
+    <dialog class="md-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
+        <form method="dialog">
+            <h2 id="preview-dialog-title"></h2>
+            <div class="md-dialog-fields"></div>
+            <p class="md-error" role="alert" hidden></p>
+            <div class="md-dialog-actions">
+                <button class="bq" value="cancel" formnovalidate>閉じる</button>
+                <button class="b" value="confirm">確定する</button>
+            </div>
+        </form>
+    </dialog>
+    <p class="md-status" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

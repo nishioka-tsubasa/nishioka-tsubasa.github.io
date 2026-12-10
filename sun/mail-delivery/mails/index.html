@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>メール | SUN メール配信</title>
+    <link rel="stylesheet" href="/sun/mail-delivery/assets/mail_delivery.css">    <script type="module" src="/sun/mail-delivery/assets/preview.js"></script>
+</head>
+<body data-screen="Mails" data-preview-root="/sun/mail-delivery">
+    <div class="md-shell">
+        <aside class="md-sidebar">
+            <div class="md-brand">
+                <span class="md-brand-icon">
+                    <svg aria-hidden="true" width="22" height="22"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+                </span>
+                <span><strong>SUN メール配信</strong><small>株式会社サンプル工業</small></span>
+            </div>
+            <div class="md-identity">
+                <small>ログイン中</small>
+                <strong id="preview-user">佐藤 美咲</strong>
+                <span id="preview-role">役割：配信担当</span>
+            </div>
+            <nav class="md-nav" aria-label="メール配信メニュー">
+                                                        <a class="nv" href="/sun/mail-delivery/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+                        <span>概要</span>
+                    </a>
+                                                        <a class="nv" href="/sun/mail-delivery/contacts/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5.2a3.5 3.5 0 010 5.6M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg>
+                        <span>名簿</span>
+                    </a>
+                                                        <a class="nv on" href="/sun/mail-delivery/mails/"
+                        aria-current="page">
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+                        <span>メール</span>
+                    </a>
+                                                        <a class="nv" href="/sun/mail-delivery/settings/"
+                        >
+                        <svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+                        <span>設定</span>
+                    </a>
+                            </nav>
+        </aside>
+        <main class="mn">
+            <div class="md-content" id="screen-content">
+                <p class="md-permission-note" id="preview-permissions" hidden></p>
+                <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; line-height: 1.4">メール</h1>
+<p class="m" style="margin: 0">作ったメールの一覧です。</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<a class="bq" href="/sun/mail-delivery/mails/new/text/?create=1" style="min-height: 44px">文字だけで作る</a>
+<a class="b" href="/sun/mail-delivery/mails/new/?create=1"><svg aria-hidden="true" width="18" height="18"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+    stroke-linejoin="round" style="flex:none"><path d="M4 20h4l10-10-4-4L4 16z"/></svg>
+画像やボタンつきで作る</a>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-action="mail-filter:all" class="bq" style="border-color: #171A1F; background: #171A1F; color: #fff">すべて 9</button>
+<button type="button" data-action="mail-filter:draft" class="bq">下書き 2</button>
+<button type="button" data-action="mail-filter:scheduled" class="bq">予約済み 1</button>
+<button type="button" data-action="mail-filter:sent" class="bq">送信済み 6</button>
+</div>
+
+<section class="c">
+<div style="overflow-x: auto">
+<table class="t md-responsive-table" style="min-width: 860px">
+<thead><tr><th>件名</th><th>状態</th><th>送る日・送った日</th><th style="text-align: right">送り先</th><th>作った人</th><th></th></tr></thead>
+<tbody>
+<tr data-id="exhibition-draft"><td data-label="件名"><a href="/sun/mail-delivery/mails/new/?id=exhibition-draft" style="font-weight: 700">1月の展示会 出展のご案内</a><div class="m" style="font-size: 12.5px">画像やボタンつき・最終更新 12/8 10:42</div></td><td data-label="状態"><span class="p pn">下書き</span></td><td data-label="送る日・送った日" class="m">—</td><td data-label="送り先" class="m n" style="text-align: right">未設定</td><td data-label="作った人">佐藤 美咲</td><td style="text-align: right; white-space: nowrap"><a class="bs" href="/sun/mail-delivery/mails/new/?id=exhibition-draft">続きを作る</a></td></tr>
+<tr data-id="price-draft"><td data-label="件名"><a href="/sun/mail-delivery/mails/new/text/?id=price-draft" style="font-weight: 700">価格改定のお知らせ（2027年4月）</a><div class="m" style="font-size: 12.5px">文字だけ・最終更新 12/5 16:20</div></td><td data-label="状態"><span class="p pn">下書き</span></td><td data-label="送る日・送った日" class="m">—</td><td data-label="送り先" class="m n" style="text-align: right">未設定</td><td data-label="作った人">田中 直子</td><td style="text-align: right; white-space: nowrap"><a class="bs" href="/sun/mail-delivery/mails/new/text/?id=price-draft">続きを作る</a></td></tr>
+<tr data-id="year-end"><td data-label="件名"><a href="/sun/mail-delivery/mails/confirm/?id=year-end" style="font-weight: 700">【ご案内】年末年始の営業日と新カタログのお届け</a><div class="m" style="font-size: 12.5px">画像やボタンつき・PDF 1件</div></td><td data-label="状態"><span class="p py">予約済み</span></td><td data-label="送る日・送った日" class="n">12月10日（木）10:00</td><td data-label="送り先" class="n" style="text-align: right">888人</td><td data-label="作った人">佐藤 美咲</td><td style="text-align: right; white-space: nowrap"><a class="bs" href="/sun/mail-delivery/mails/confirm/?id=year-end">内容を確認する</a></td></tr>
+<tr data-id="autumn-thanks"><td data-label="件名"><a href="/sun/mail-delivery/mails/report/?id=autumn-thanks" style="font-weight: 700">秋の産業展 ご来場のお礼と資料のお届け</a><div class="m" style="font-size: 12.5px">画像やボタンつき・PDF 1件</div></td><td data-label="状態"><span class="p pg">送信済み</span></td><td data-label="送る日・送った日" class="n m">11月18日（水）10:00</td><td data-label="送り先" class="n" style="text-align: right">1,236人</td><td data-label="作った人">佐藤 美咲</td><td style="text-align: right; white-space: nowrap"><a class="bs" href="/sun/mail-delivery/mails/report/?id=autumn-thanks">結果を見る</a></td></tr>
+<tr data-id="sk-200"><td data-label="件名"><a href="/sun/mail-delivery/mails/report/?id=sk-200" style="font-weight: 700">新製品「SK-200」発売のお知らせ</a><div class="m" style="font-size: 12.5px">画像やボタンつき・PDF 1件</div></td><td data-label="状態"><span class="p pg">送信済み</span></td><td data-label="送る日・送った日" class="n m">10月29日（木）14:00</td><td data-label="送り先" class="n" style="text-align: right">890人</td><td data-label="作った人">田中 直子</td><td style="text-align: right; white-space: nowrap"><a class="bs" href="/sun/mail-delivery/mails/report/?id=sk-200">結果を見る</a></td></tr>
+<tr data-id="autumn-invite"><td data-label="件名"><a href="/sun/mail-delivery/mails/report/?id=autumn-invite" style="font-weight: 700">秋の産業展 出展のご案内</a><div class="m" style="font-size: 12.5px">文字だけ</div></td><td data-label="状態"><span class="p pg">送信済み</span></td><td data-label="送る日・送った日" class="n m">10月6日（火）10:00</td><td data-label="送り先" class="n" style="text-align: right">879人</td><td data-label="作った人">佐藤 美咲</td><td style="text-align: right; white-space: nowrap"><a class="bs" href="/sun/mail-delivery/mails/report/?id=autumn-invite">結果を見る</a></td></tr>
+<tr data-id="summer"><td data-label="件名"><a href="/sun/mail-delivery/mails/report/?id=summer" style="font-weight: 700">夏季休業のお知らせ</a><div class="m" style="font-size: 12.5px">文字だけ・途中で中止（412通を送信）</div></td><td data-label="状態"><span class="p pr">中止</span></td><td data-label="送る日・送った日" class="n m">8月3日（月）9:00</td><td data-label="送り先" class="n" style="text-align: right">412 ／ 861人</td><td data-label="作った人">田中 直子</td><td style="text-align: right; white-space: nowrap"><a class="bs" href="/sun/mail-delivery/mails/report/?id=summer">結果を見る</a></td></tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid #D6DEE8">
+<span class="m" style="font-size: 12.5px">送信済みのメールは、複製して次のメールの下書きにできます。</span>
+<span class="m n" style="font-size: 13px">1〜7 ／ 9件</span>
+</div>
+</section>
+                <noscript><p class="m">見本の操作をお試しになるには、JavaScriptを有効にしてください。</p></noscript>
+                <footer class="md-preview-tools">
+    <span>操作の見本です。見本用の情報でお試しください。実際のメールは送信されません。</span>
+            <label>確認する役割
+            <select class="f" id="role-switch">
+                <option value="">画面に合わせる</option>
+                <option value="admin">管理者</option>
+                <option value="editor">配信担当</option>
+                <option value="viewer">閲覧のみ</option>
+            </select>
+        </label>
+        <button class="bq" type="button" data-action="reset">見本のデータを最初に戻す</button>
+</footer>
+            </div>
+        </main>
+    </div>
+    <dialog class="md-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
+        <form method="dialog">
+            <h2 id="preview-dialog-title"></h2>
+            <div class="md-dialog-fields"></div>
+            <p class="md-error" role="alert" hidden></p>
+            <div class="md-dialog-actions">
+                <button class="bq" value="cancel" formnovalidate>閉じる</button>
+                <button class="b" value="confirm">確定する</button>
+            </div>
+        </form>
+    </dialog>
+    <p class="md-status" role="status" aria-live="polite" hidden></p>
+</body>
+</html>
