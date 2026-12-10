@@ -6,7 +6,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CSV取り込み・列のあてはめ | SUN メール配信</title>
-    <link rel="stylesheet" href="/sun/mail-delivery/assets/mail_delivery.css">    <script type="module" src="/sun/mail-delivery/assets/preview.js"></script>
+    <link rel="stylesheet" href="/sun/mail-delivery/assets/mail_delivery.css">    <script type="module" src="/sun/mail-delivery/assets/preview-csv-v2.js"></script>
 </head>
 <body data-screen="ImportMap" data-preview-root="/sun/mail-delivery">
     <div class="md-shell">
@@ -61,6 +61,7 @@
                 <header style="display: flex; flex-direction: column; gap: 4px">
 <a href="/sun/mail-delivery/contacts/" style="font-size: 13px; font-weight: 700">← 名簿に戻る</a>
 <h1 style="margin: 0; font-size: 26px; line-height: 1.4">CSVを取り込む</h1>
+<p class="m" style="margin: 0">名刺管理アプリや表計算ソフトから用意したCSVを、SUNの名簿に取り込めます。</p>
 </header>
 
 <ol class="g2" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; font-weight: 700">
@@ -78,15 +79,25 @@
     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
     stroke-linejoin="round" style="flex:none"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>
 </span>
-<p style="margin: 0; flex: 1 1 300px"><strong>産業展_名刺_2026-11.csv</strong> <button class="bq" type="button" data-action="pick-csv">見本のCSVを選ぶ</button><span class="m">　380行・文字の種類：Shift_JIS（見本）・10,000行／5MBまで、Shift_JIS・UTF-8を自動判定</span></p>
-<label style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span class="m">あてはめ方</span>
-<select class="f" style="height: 36px"><option>自動で判定</option><option>前回の産業展と同じ</option><option>名刺アプリの型を選ぶ</option></select></label>
+<div style="flex: 1 1 300px">
+<strong id="csv-format-name">産業展_名刺_2026-11.csv</strong>
+<p class="m" id="csv-format-detail" style="margin: 2px 0 0; font-size: 13px">380行・Shift_JIS（見本）</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button class="bq" type="button" data-action="pick-csv">見本のCSVを選ぶ</button>
+<button class="bq" type="button" data-action="download-csv-template">共通CSVひな形をダウンロード</button>
+</div>
+<p class="m" style="margin: 0; flex-basis: 100%; font-size: 12.5px">このモックでは見本のCSVで操作を試せます。手元のデータをCSVにする場合は、共通ひな形を使えます。</p>
 </div>
 
 <div class="g" style="display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; align-items: start">
 <section class="c">
 <div style="padding: 16px 20px 12px"><h2 style="margin: 0; font-size: 16px">CSVの列を、名簿の項目にあてはめる</h2>
-<p class="m" style="margin: 4px 0 0; font-size: 13px">見出しから自動で割り当てました。違っているところだけ直してください。</p></div>
+<p class="m" style="margin: 4px 0 0; font-size: 13px">見出しから、名簿に入れる項目を提案します。「要確認」の列は、あてはめ先か「取り込まない」を選んでください。メールアドレスの列は必須です。</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px">
+<span id="csv-mapping-source" class="m" style="font-size: 12.5px" hidden></span>
+<button type="button" class="bq" data-action="suggest-mapping" hidden>見出しから再提案する</button>
+</div></div>
 <div style="overflow-x: auto">
 <table class="t md-responsive-table" style="min-width: 560px">
 <thead><tr><th>CSVの見出し</th><th>中身の例</th><th style="width: 200px">名簿の項目</th><th style="width: 64px"></th></tr></thead>
@@ -111,13 +122,13 @@
 <div><h2 style="margin: 0; font-size: 16px">この取り込み全体に付ける情報</h2>
 <p class="m" style="margin: 4px 0 0; font-size: 13px">どこで受け取った名刺かを残します。あとで送り先を絞るときにも使えます。</p></div>
 <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700">入手経路（必須）
-<select class="f"><option>名刺交換</option><option>既存の取引先</option><option>その他</option></select></label>
+<select class="f" id="csv-origin"><option>名刺交換</option><option>既存の取引先</option><option>その他</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700">どこで
 <input class="f" type="text" value="2026 秋の産業展"></label>
 <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700">タグ
 <input class="f" type="text" value="2026秋 産業展"></label>
 <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700">担当者
-<select class="f"><option>佐藤 美咲（自分）</option><option>高橋 健</option><option>田中 直子</option><option>付けない</option></select></label>
+<select class="f" id="csv-owner"><option>佐藤 美咲（自分）</option><option>高橋 健</option><option>田中 直子</option><option>付けない</option></select></label>
 </section>
 <section class="c" style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px">
 <h2 style="margin: 0; font-size: 16px">同じアドレスの人がすでにいるとき</h2>
@@ -128,7 +139,7 @@
 </div>
 
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-<span class="m" style="font-size: 13px">あと1列、あてはめ先を選ぶと進めます。</span>
+<span class="m" role="status" style="font-size: 13px">未確認の列が1つあります。</span>
 <div style="display: flex; gap: 8px"><button type="button" data-action="leave-import" class="bq" style="min-height: 44px">戻る</button><button type="button" data-action="review-import" class="b">確認へ進む<svg aria-hidden="true" width="18" height="18"
     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
     stroke-linejoin="round" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
